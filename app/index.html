@@ -1,5 +1,295 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Plataforma Ozean</title>
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/1mXEGw9M6b4wQGkaspxe5G">
-</head><body><p>Abrindo a plataforma Ozean… <a href="https://claude.ai/artifact/1mXEGw9M6b4wQGkaspxe5G">clique aqui</a> se não abrir.</p></body></html>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#6b655d,#a39c92);--line:light-dark(#cfc9c0,#3a3530);--brick:#c8371e;--ok:light-dark(#2f6b3a,#7fbf8a);--warn:light-dark(#9a6500,#e0a640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;font-weight:700}
+h3{font-size:16px;margin:18px 0 8px;font-weight:700}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+header.band{padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px}
+.kpi b{display:block;font-size:32px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.alert b{color:var(--brick)}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+nav a{padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg)}
+button.danger{border-color:var(--brick);color:var(--brick)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);width:100%}
+textarea{min-height:70px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.tools>div{flex:1 1 170px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:light-dark(#dcd8d1,#1d1a17);border-radius:8px;padding:10px;scroll-snap-align:start;min-height:200px}
+.col h4{margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-weight:400;min-height:0}
+.card.al{border-left-color:var(--brick)}
+.card .c{font-weight:700}
+.card .m{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);margin:4px 4px 0 0;white-space:nowrap}
+.tag.r{border-color:var(--brick);color:var(--brick)}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:light-dark(#f4f2ee,#2a2622)}
+.scroll{overflow-x:auto}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--panel);border-radius:8px}
+.drawer{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;justify-content:flex-end;z-index:10}
+.drawer.on{display:flex}
+.sheet{background:var(--bg);width:min(860px,100%);height:100%;overflow-y:auto;padding:20px max(3vw,14px) 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chk label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;min-height:40px;margin:0}
+.chk input{width:22px;min-height:22px}
+.res{background:var(--ink);color:var(--bg);border-radius:8px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 32px}
+.res b{display:block;font-size:clamp(26px,4vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.res span{font-size:13px;opacity:.75}
+.pos{color:var(--brick);font-weight:700}.neg{color:var(--ok);font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+.msg{padding:10px 14px;border-radius:6px;background:var(--panel);border-left:4px solid var(--brick);margin:10px 0}
+.log li{margin-bottom:6px}
+.cx-head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.cx-head h2{font-size:clamp(26px,3.4vw,34px);line-height:1.05;margin:0}
+.tg{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:6px;padding:8px 14px;min-height:44px;margin:0;cursor:pointer}
+.tg input{width:20px;min-height:20px}
+.cx-sum{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;padding:14px 0 16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.cx-sum .big b{display:block;font-size:clamp(30px,4vw,42px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.cx-sum .big span{font-size:13px;color:var(--mute)}
+.cx-sum .mini{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap}
+.cx-sum .mini i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.cx-sum .mini b{font-variant-numeric:tabular-nums}
+.cx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;align-items:start}
+.cx{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px;padding:12px 16px;margin-bottom:10px}
+.cxm{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--mute)}
+.cxm .who{font-weight:700;color:var(--ink)}
+.cxm .when{white-space:nowrap}
+.lnk{min-height:32px;padding:2px 8px;border:0;background:none;color:var(--ink);text-decoration:underline;font-weight:500;font-size:13px;margin-left:auto}
+.cx .act{font-size:17px;line-height:1.45;margin:8px 0 4px;font-weight:500}
+.cx .situ{margin:8px 0;font-size:16px}
+.cx textarea{margin:4px 0 8px}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;position:sticky;top:12px}
+.ask h3{margin-top:0;font-size:18px}
+#qa{max-height:46vh;overflow-y:auto;margin:8px 0}
+#qa .q{font-weight:700;margin:10px 0 4px}
+#qa .a{white-space:pre-wrap;font-size:15px;line-height:1.5;padding-left:10px;border-left:3px solid var(--line)}
+@media(max-width:860px){.cx-grid{grid-template-columns:minmax(0,1fr)}.ask{position:static}}
+.rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:6px 0 18px}
+.rk{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.rk>b{font-size:30px;line-height:1;font-weight:800}
+.rkv{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+.aud-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:start;margin-bottom:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.panel h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.panel input[type=file]{padding:10px}
+.achs{list-style:none;padding:0;margin:8px 0}
+.ach{border-left:4px solid var(--g);padding:6px 10px;margin-bottom:8px;background:light-dark(#f6f4f0,#26221e);border-radius:4px}
+.ach label{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;cursor:pointer}
+.ach input{width:20px;min-height:20px;margin-top:3px;flex:none}
+.ach input:checked+span{text-decoration:line-through;opacity:.6}
+.nw{white-space:nowrap}
+tr.flag td{background:light-dark(#fbeeea,#2e1f1a)}
+.verd{border-radius:8px;padding:14px 16px;margin:16px 0 12px;background:var(--ink);color:var(--bg)}
+.verd b{font-size:26px;display:block;line-height:1.1}
+.verd span{font-size:14px;opacity:.8}
+.verd p{margin:8px 0 0}
+.verd.v-nao_confere{background:var(--brick);color:#fff}
+.kp3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kp3>div{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kp3 span{display:block;font-size:13px;color:var(--mute)}
+.kp3 b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kp3 em{font-size:13px;color:var(--mute);font-style:normal}
+.msgd{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;background:light-dark(#f6f4f0,#26221e);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-wrap:anywhere}
+.acard{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-weight:400;min-height:0}
+.acard .c{font-weight:700}.acard .m{font-size:13px;color:var(--mute)}
+.lnk2{font-size:13px;color:var(--ink);margin-left:auto}
+@media(max-width:860px){.aud-grid{grid-template-columns:minmax(0,1fr)}}
+.hide{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}}
+.grp{margin:0 0 26px}.grp>h3{font-size:20px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.pd{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.pd h4{margin:4px 0;font-size:17px;line-height:1.35}.pd p{margin:4px 0}
+.pd .row{margin-top:10px}.late{color:var(--brick);font-weight:700}
+.chg{list-style:none;margin:8px 0;padding:0;font-size:15px}.chg li{padding:3px 0;border-top:1px solid var(--line)}
+.chg s{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chips button{border-width:1px;border-color:var(--line);background:var(--panel)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
+a.btn.pri{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:20;width:max-content;max-width:calc(100% - 32px)}.toast button{flex:none}
+.toast button{border-color:currentColor;color:inherit}
+.cl-hero{background:var(--ink);color:var(--bg);border-radius:10px;padding:clamp(18px,3vw,30px);margin-bottom:16px}
+.cl-hero h2{font-size:clamp(26px,3.6vw,38px);line-height:1.08;margin:6px 0 10px;text-wrap:balance}.cl-hero p{margin:0;max-width:66ch}
+.cl-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px}.cl-facts span{display:block;font-size:13px;opacity:.75}.cl-facts b{font-size:19px}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(9,minmax(96px,1fr));gap:4px;overflow-x:auto}
+.steps li{border-top:6px solid var(--line);padding:8px 4px 4px 0;font-size:14px;color:var(--mute)}
+.steps .ok{border-color:var(--ink);color:var(--ink)}.steps .now{border-color:var(--brick);color:var(--ink);font-weight:700}
+.cl-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.cl-grid .panel{margin-bottom:16px}.cl-grid h3{font-size:19px}
+.bars{display:grid;gap:8px;margin:12px 0}.bars div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bars i{display:block;height:16px;background:var(--ink);border-radius:2px;min-width:2px}.bars .t i{background:var(--brick)}
+input[type=range]{padding:0;accent-color:var(--brick)}
+@media(max-width:860px){.cl-grid{grid-template-columns:minmax(0,1fr)}}
+
+.topo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{height:34px;background:#fff;border-radius:6px;padding:4px 8px}
+.entrar{max-width:420px;margin:6vh auto}.entrar h1{margin-bottom:10px}.entrar label{margin-top:12px}.entrar button{width:100%;margin-top:12px}
+.entrar .lnk{width:auto;margin:12px 12px 0 0;font-size:15px;padding:2px 0}
+</style>
+</head>
+<body>
+<header class="band"><div class="topo"><a href="/"><img class="logo" src="/logo-ozean.png" alt="Ozean Comex"></a><div class="row" id="quem"></div></div></header>
+<main class="band" id="tela"><p>Abrindo…</p></main>
+<script src="config.js"></script>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-auth-compat.js"></script>
+<script src="firebase-firestore-compat.js"></script>
+<script>
+{
+
+
+const ETAPAS=[["cotacao","Cotação"],["simulacao","Simulação"],["pedido","Pedido"],["producao","Produção"],["embarque","Embarque"],["transito","Trânsito"],["desembaraco","Desembaraço"],["entrega","Entrega"],["fechamento","Fechamento"],["concluido","Concluído"],["parado","Parado / sem continuidade"]];
+const EN=Object.fromEntries(ETAPAS);
+
+
+const SIMDEF={fob:0,qtd:0,cambio:5.4,frete:0,exw:0,ii:16,ipi:6.5,pis:2.1,cofins:9.65,icms:18,afrmm:8,iof:3.5,spread:7,siscomex:154.23,sda:0,armazenagem:0,taxas:0,honorarios:1800,freteNac:0,modal:"LCL"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=(v,d=2)=>(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const dias=s=>{const d=pd(s);if(!d)return null;const t=pd(today());return Math.round((d-t)/864e5)};
+const fdate=s=>s?s.split("-").reverse().join("/"):"—";
+
+
+function calc(s){s={...SIMDEF,...s};const c=+s.cambio,p=x=>(+x||0)/100;
+ const fobR=s.fob*c,freteR=s.frete*c,exwR=s.exw*c,segR=(+s.seguro||0)*c,cif=fobR+freteR+exwR+segR;
+ const ii=cif*p(s.ii),ipi=(cif+ii)*p(s.ipi),pis=cif*p(s.pis),cofins=cif*p(s.cofins);
+ const mar=s.modal!=="Aéreo";const afrmm=mar&&freteR+exwR>0?(freteR+exwR)*p(s.afrmm)+20:0;
+ const sisc=+s.siscomex||0;const icms=(cif+ii+ipi+pis+cofins+sisc+afrmm)/(1-p(s.icms))*p(s.icms);
+ const iof=(freteR+exwR)*p(s.iof),spread=(freteR+exwR)*p(s.spread);
+ const L={mercadoria:fobR,frete:freteR,seguro:segR,exw:exwR,ii,ipi,pis,cofins,afrmm,icms,siscomex:sisc,sda:+s.sda||0,iof,spread,armazenagem:+s.armazenagem||0,taxas:+s.taxas||0,honorarios:+s.honorarios||0,freteNac:+s.freteNac||0};
+ const total=Object.values(L).reduce((a,b)=>a+b,0);
+ return{L,total,coef:s.fob?total/s.fob:0,unit:s.qtd?total/s.qtd:0}}
+
+
+const dolar={};
+
+
+const httpsOk=u=>/^https:\/\//.test(String(u||""));
+
+
+/* o que cada etapa significa para o importador */
+const PASSO={
+ cotacao:["Estamos cotando a sua importação","Levantamos fornecedor, frete, impostos e despesas para montar o custo completo até o Brasil.","Ozean monta a simulação","Confirme produto, medidas e quantidade para o custo sair certo."],
+ simulacao:["Sua simulação de custo","Aqui está quanto a mercadoria custa já nacionalizada, com todos os impostos.","Você aprova a simulação ou pede ajuste","Compare o custo por unidade com o seu preço de venda antes de aprovar."],
+ pedido:["Pedido sendo fechado com o fornecedor","A proforma define preço, quantidade e quem paga cada trecho do transporte. O sinal libera a produção.","Assinar a proforma e pagar o sinal","Confira na proforma o nome da empresa, os dados bancários e as quantidades antes de pagar."],
+ producao:["Mercadoria em produção","O fornecedor está fabricando. Quando ficar pronta, reservamos o espaço no navio.","Fornecedor confirma a data de prontidão","Já reserve o saldo do fornecedor: ele costuma ser pago antes do embarque."],
+ embarque:["Preparando o embarque","Reservamos o navio e conferimos fatura, lista de volumes e o conhecimento de embarque.","Embarcar a carga em segurança","Defina o seguro antes da saída do navio. Depois do embarque fica tarde para cobrir a viagem."],
+ transito:["Sua carga está a caminho","O navio está em viagem. A data de chegada é uma previsão do armador e pode mudar.","Preparar os impostos antes da chegada","Deixe o dinheiro dos impostos separado: sem ele a declaração não é registrada e a carga para no porto."],
+ desembaraco:["Carga no Brasil, em liberação","A declaração de importação é registrada e a Receita define o canal: verde libera direto, amarelo confere documentos, vermelho confere documentos e carga.","Registrar a declaração e liberar a carga","Combine agora o recebimento no seu estoque: dia, horário e quem descarrega."],
+ entrega:["Carga liberada, indo para o seu estoque","A nota de entrada acompanha a carga até você.","Entregar e conferir a carga","Conte os volumes e fotografe qualquer avaria antes de assinar o recebimento."],
+ fechamento:["Fechando as contas do processo","Conferimos cada despesa com o comprovante e comparamos com o que foi previsto.","Ozean envia a nota de despesas","Use o custo real do fechamento para acertar o preço de venda."],
+ concluido:["Importação concluída","Carga entregue e contas fechadas.","Planejar a próxima compra","Veja quanto tempo levou da compra até a entrega para saber quando repor."]};
+const LINHA=ETAPAS.filter(e=>!["concluido","parado"].includes(e[0]));
+
+/* reforma tributária: IPI zero e CBS + IBS no lugar de PIS e COFINS */
+function calcRef(s){s={...SIMDEF,...s};const b=calc(s).L,sisc=b.siscomex,af=b.afrmm,cif=b.mercadoria+b.frete+b.seguro+b.exw;
+ const novo=(cif+b.ii+sisc+af)*.105,icms=(cif+b.ii+sisc+af+novo)/(1-s.icms/100)*(s.icms/100);
+ const resto=["sda","iof","spread","armazenagem","taxas","honorarios","freteNac"].reduce((a,k)=>a+b[k],0);
+ const total=cif+b.ii+sisc+af+novo+icms+resto;return{total,unit:s.qtd?total/s.qtd:0,novo,icms}}
+
+
+
+function htmlCliente(v,todos,contato,resp,duvida){const i=LINHA.findIndex(l=>l[0]===v.etapa),E=PASSO[v.etapa]||PASSO.cotacao,da=dias(v.eta),espera=v.etapa==="simulacao"&&!v.sim;
+ const F=[v.etd&&["Embarque",fdate(v.etd)],v.eta&&["Chegada prevista",fdate(v.eta)+(da>0?`, em ${da} dia(s)`:"")],v.navio&&["Navio",v.navio],v.modal&&["Transporte",{FCL:"Contêiner exclusivo",LCL:"Contêiner compartilhado"}[v.modal]||v.modal],v.livre&&["Devolver o contêiner até",fdate(v.livre)],v.canal&&["Canal",v.canal]].filter(Boolean);
+ const feitos=todos.filter(p=>p.etapa==="concluido"),chip=p=>`<button data-p="${esc(p.id)}" aria-pressed="${p.id===v.id}">${esc(p.nome)}</button>`;
+ return `<div class="chips" id="cps">${todos.filter(p=>p.etapa!=="concluido").map(chip).join("")}</div>${feitos.length?`<details style="margin:10px 0 14px"${v.etapa==="concluido"?" open":""}><summary>Importações concluídas (${feitos.length})</summary><div class="chips" style="margin-top:10px">${feitos.map(chip).join("")}</div></details>`:""}
+ <div class="cl-hero"><p>${contato?"Olá, "+esc(contato)+". ":""}${esc(v.nome)}</p><h2>${esc(v.titulo||(espera?"Sua simulação está em conferência":E[0]))}</h2><p>${esc(v.recado||(espera?"A Ozean está conferindo os números. Assim que forem liberados, o custo completo aparece aqui.":E[1]))}</p>${F.length?`<div class="cl-facts">${F.map(f=>`<div><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join("")}</div>`:""}</div>
+ <ol class="steps">${LINHA.map((l,j)=>`<li class="${j<i?"ok":j===i?"now":""}"${j===i?` aria-current="step"`:""}>${l[1]}</li>`).join("")}</ol>
+ <div class="cl-grid"><div>${v.sim?simCli(v):""}<div class="panel"><h3>O que vem a seguir</h3><p><b>${esc(espera?"Ozean libera a simulação":E[2])}</b></p><p>${esc(E[3])}</p>${i<LINHA.length-1?`<p class="note">Depois disso: ${esc(LINHA[i+1][1])}. ${esc(PASSO[LINHA[i+1][0]][1])}</p>`:""}</div></div>
+ <div>${v.sim?resp:""}${v.docs.length?`<div class="panel"><h3>Documentos</h3><ul>${v.docs.map(d=>`<li><a target="_blank" rel="noopener" href="${esc(d.url)}">${esc(d.nome)}</a></li>`).join("")}</ul></div>`:""}
+ <div class="panel"><h3>Avisos recebidos</h3>${v.avisos.length?v.avisos.map(a=>`<details><summary>${fdate(a.d)} · ${esc(a.t)}</summary><p style="white-space:pre-wrap">${esc(a.x)}</p></details>`).join(""):`<p class="note">Os avisos enviados ficam guardados aqui.</p>`}</div>
+ ${duvida}</div></div>`}
+function simCli(v){const c0=dolar[v.id]||v.sim.cambio;return `<div class="panel"><h3>Quanto custa no Brasil</h3><div class="kp3" id="ck"></div><div class="bars" id="cb"></div>
+ <label for="cd">E se o dólar mudar? <b id="cdv"></b></label><input type="range" id="cd" min="4.5" max="7" step="0.01" value="${esc(c0)}">
+ ${v.itens.length?`<h3>Por item</h3><div class="scroll"><table><thead><tr><th>Item</th><th class="n">Qtd.</th><th class="n">US$</th><th class="n">Custo un.</th></tr></thead><tbody id="ci"></tbody></table></div>`:""}
+ ${v.reforma?`<h3>Depois da reforma tributária</h3><p id="cr"></p>`:""}${v.ncm?`<p class="note">Classificação fiscal (NCM): ${esc(v.ncm)}</p>`:""}
+ ${v.notasSim.length?`<h3>O que considerar</h3><ul>${v.notasSim.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>`}
+function numCli(v){const s={...v.sim,cambio:dolar[v.id]||v.sim.cambio},r=calc(s),L=r.L,imp=L.ii+L.ipi+L.pis+L.cofins+L.icms+L.afrmm+L.siscomex,cred=L.ipi+L.pis+L.cofins+L.icms;
+ const B=[["Mercadoria",L.mercadoria],["Frete e seguro",L.frete+L.seguro+L.exw+L.iof+L.spread],["Impostos",imp,1],["Despesas no Brasil",r.total-L.mercadoria-L.frete-L.seguro-L.exw-L.iof-L.spread-imp]].filter(b=>b[1]>.5),mx=Math.max(...B.map(b=>b[1]));
+ $("#ck").innerHTML=`<div><span>Total nacionalizado</span><b>${brl(r.total)}</b></div><div><span>Média por unidade</span><b>${brl(r.unit)}</b><em>Simples Nacional</em></div><div><span>Média por unidade</span><b>${brl(s.qtd?(r.total-cred)/s.qtd:0)}</b><em>Lucro Real, com créditos</em></div>`;
+ $("#cb").innerHTML=B.map(b=>`<div class="${b[2]?"t":""}"><span>${b[0]}</span><i style="width:${b[1]/mx*100}%"></i><b>${brl(b[1])}</b></div>`).join("");$("#cdv").textContent="R$ "+num(s.cambio);
+ if($("#ci"))$("#ci").innerHTML=v.itens.map(i=>`<tr><td>${esc(i.nome)}</td><td class="n">${num(i.qtd,0)}</td><td class="n">${num(i.usd,3)}</td><td class="n">${brl(i.usd*r.coef)}</td></tr>`).join("");
+ if($("#cr")){const f=calcRef(s);$("#cr").textContent=`Para declarações a partir de 01/03/2027, a estimativa cai de ${brl(r.unit)} para ${brl(f.unit)} por unidade no Simples, porque o IPI vai a zero e a CBS com o IBS substitui PIS e COFINS.`}}
+
+const tela=$("#tela"),ERR={"auth/invalid-credential":"E-mail ou senha não conferem.","auth/wrong-password":"E-mail ou senha não conferem.","auth/user-not-found":"E-mail ou senha não conferem.","auth/invalid-email":"Confira o e-mail digitado.","auth/email-already-in-use":"Este e-mail já tem senha. Use Entrar ou Esqueci a senha.","auth/weak-password":"Use uma senha com pelo menos 8 caracteres.","auth/password-does-not-meet-requirements":"Use uma senha com pelo menos 8 caracteres.","auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.","auth/popup-blocked":"O navegador bloqueou a janela do Google. Libere e tente de novo.","auth/popup-closed-by-user":"","auth/cancelled-popup-request":""};
+const erro=e=>e.code in ERR?ERR[e.code]:"Não deu certo agora ("+(e.code||"erro")+"). Tente de novo.";
+if(!window.OZ_FIREBASE)location.replace("https://claude.ai/artifact/1mXEGw9M6b4wQGkaspxe5G");
+else{
+firebase.initializeApp(window.OZ_FIREBASE);
+const auth=firebase.auth(),db=firebase.firestore();auth.languageCode="pt-BR";window.OZ_TESTE?.(auth,db);db.settings({ignoreUndefinedProperties:true,merge:true});
+let fim=[],PS=[],RS=[],atual="",pronto=false,interno=false;
+const parar=()=>{fim.forEach(f=>f());fim=[];PS=[];RS=[];atual="";pronto=false};
+function quem(u){const q=$("#quem");q.innerHTML="";if(!u)return;const s=document.createElement("span"),b=document.createElement("button");s.className="note";s.textContent=u.email;b.textContent="Sair";b.onclick=()=>auth.signOut().then(()=>location.reload());q.append(s,b)}
+function login(){tela.innerHTML=`<form class="entrar" id="fl"><h1>Acompanhe a sua importação</h1><p>Entre com o e-mail que você usa com a Ozean.</p><button type="button" id="gg">Entrar com Google</button><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required><label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" minlength="8" required><button class="pri">Entrar</button><button type="button" class="lnk" id="cr">Primeiro acesso: criar senha</button><button type="button" class="lnk" id="es">Esqueci a senha</button><p id="ms" role="status"></p></form>`;
+ const m=t=>$("#ms").textContent=t,em=()=>$("#em").value.trim();
+ $("#gg").onclick=()=>{const g=new firebase.auth.GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});auth.signInWithPopup(g).catch(e=>m(erro(e)))};
+ $("#fl").onsubmit=e=>{e.preventDefault();m("Entrando…");auth.signInWithEmailAndPassword(em(),$("#se").value).catch(e=>m(erro(e)))};
+ $("#cr").onclick=async()=>{if(!$("#fl").reportValidity())return;m("Criando…");try{const c=await auth.createUserWithEmailAndPassword(em(),$("#se").value);await c.user.sendEmailVerification()}catch(e){m(erro(e))}};
+ $("#es").onclick=async()=>{if(!$("#em").reportValidity())return;try{await auth.sendPasswordResetEmail(em());m("Se este e-mail tiver cadastro, o link para trocar a senha chega em instantes.")}catch(e){m(erro(e))}}}
+function confirmar(u){tela.innerHTML=`<div class="entrar"><h1>Confirme o seu e-mail</h1><p id="cm"></p><button class="pri" id="ja">Já confirmei</button><button id="re">Enviar de novo</button><p id="ms" role="status"></p></div>`;$("#cm").textContent=`Enviamos um link para ${u.email}. Abra o link e volte aqui. Se não achar, olhe o spam.`;
+ $("#ja").onclick=async()=>{await u.reload();if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);abrir(auth.currentUser)}else $("#ms").textContent="Ainda não aparece como confirmado."};$("#re").onclick=()=>u.sendEmailVerification().then(()=>$("#ms").textContent="Enviado.").catch(e=>$("#ms").textContent=erro(e))}
+
+/* cliente */
+const digitando=()=>tela.contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+function resposta(v){const n=RS.filter(r=>r.proc===v.id&&r.tipo!=="pergunta"&&r.status!=="feita")[0];if(v.resposta)return `<div class="panel"><h3>Sua resposta</h3><p><b>Simulação aprovada</b> em ${fdate(v.resposta.d)}.</p></div>`;if(v.etapa!=="simulacao"&&v.etapa!=="cotacao")return "";
+ return `<div class="panel"><h3>Podemos seguir?</h3>${n?`<p><b>${n.tipo==="aprova"?"Aprovação enviada":"Pedido de ajuste enviado"}.</b> A Ozean já recebeu.</p>`:`<p>Aprove para fecharmos o pedido com o fornecedor, ou diga o que quer mudar.</p><button class="pri" data-t="aprova">Aprovar simulação</button><label for="aj" style="margin-top:14px">O que ajustar?</label><textarea id="aj" maxlength="2000"></textarea><button data-t="ajuste" style="margin-top:8px">Pedir ajuste</button>`}</div>`}
+const duvidas=v=>`<div class="panel"><h3>Fale com a Ozean</h3>${RS.filter(r=>r.proc===v.id&&r.tipo==="pergunta").map(r=>`<p><b>${esc(r.texto)}</b><br>${r.resposta?esc(r.resposta):`<span class="note">Aguardando resposta</span>`}</p>`).join("")}<label for="du">Sua pergunta</label><textarea id="du" maxlength="2000"></textarea><button data-t="pergunta" style="margin-top:8px">Enviar pergunta</button><p id="ms" role="status"></p></div>`;
+function cliente(ja){if(!pronto||(!ja&&digitando()))return;if(!PS.length){tela.innerHTML=`<div class="entrar"><h1>Nenhuma importação liberada ainda</h1><p>Este e-mail ainda não tem processos no painel. Fale com a Ozean para liberar o acesso.</p></div>`;return}
+ const V=PS.map(p=>({...JSON.parse(p.v),contato:p.contato})).sort((a,b)=>(a.etapa==="concluido")-(b.etapa==="concluido")||(b.sim?1:0)-(a.sim?1:0)||a.nome.localeCompare(b.nome)),v=V.find(x=>x.id===atual)||V[0];atual=v.id;tela.innerHTML=htmlCliente(v,V,v.contato,resposta(v),duvidas(v));if(v.sim)numCli(v)}
+tela.addEventListener("input",e=>{if(e.target.id==="cd"){dolar[atual]=+e.target.value;numCli(JSON.parse(PS.find(p=>p.id===atual).v))}});
+tela.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p){atual=b.dataset.p;cliente(true);return}const t=b.dataset.t;if(!t)return;const x=t==="aprova"?"":$(t==="ajuste"?"#aj":"#du").value.trim();if(t!=="aprova"&&!x)return;b.disabled=true;
+ try{await db.collection("respostas").add({proc:atual,email:auth.currentUser.email,tipo:t,texto:x,criado:firebase.firestore.FieldValue.serverTimestamp(),status:"nova"});document.activeElement?.blur();cliente(true)}catch(err){b.disabled=false;$("#ms").textContent=erro(err)}});
+function abreCliente(u){const falha=e=>{tela.innerHTML=`<div class="msg"></div>`;tela.firstChild.textContent=erro(e)};
+ fim.push(db.collection("painel").where("emails","array-contains",u.email).onSnapshot(s=>{pronto=true;PS=s.docs.map(d=>({...d.data(),id:d.id}));cliente()},falha),
+ db.collection("respostas").where("email","==",u.email).onSnapshot(s=>{RS=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.criado?.seconds||9e9)-(b.criado?.seconds||9e9));cliente()},falha))}
+
+/* Ozean: o painel interno fica guardado na base, fora do código público do site */
+function abreOzean(html){interno=true;const base={publica:true,collection:n=>{const c=db.collection(n);return{doc:i=>{const d=c.doc(i);return{set:x=>d.set(x),delete:()=>d.delete()}},onSnapshot:(f,g)=>c.onSnapshot(f,g),get:()=>c.get()}}};
+ window.claude={use:async n=>n==="db"?base:null};const s=html.replace("</nav>",'<button id="ozsair" style="margin-left:auto">Sair</button></nav>');document.open();document.write(s);document.close();document.getElementById("ozsair").onclick=()=>auth.signOut().then(()=>location.reload())}
+function carga(){tela.innerHTML=`<div class="entrar"><h1>Atualizar a plataforma</h1><p>Escolha o pacote preparado para a Ozean. Os dados que já estão na base não são alterados.</p><label for="pc">Pacote</label><input id="pc" type="file" accept="application/json,.json"><p id="ms" role="status"></p></div>`;
+ $("#pc").onchange=async e=>{const m=t=>$("#ms").textContent=t;try{const p=JSON.parse(await e.target.files[0].text());let n=0;const cols={};for(const d of p.docs||[])(cols[d.col]??=[]).push(d);
+  for(const c in cols){m(`Conferindo ${c}…`);const tem=new Set((await db.collection(c).get()).docs.map(x=>x.id)),nov=cols[c].filter(d=>!tem.has(d.id));for(let i=0;i<nov.length;i+=200){const w=db.batch();nov.slice(i,i+200).forEach(d=>w.set(db.collection(c).doc(d.id),d.data));await w.commit()}n+=nov.length}
+  if(p.html)await db.collection("config").doc("app").set({html:p.html,versao:p.versao||""});m(`Pronto: ${n} registros novos.`);setTimeout(()=>{history.replaceState(null,"",location.pathname);location.reload()},1500)}catch(err){m(erro(err))}}}
+async function abrir(u){if(interno){if(!u)location.reload();return}parar();quem(u);if(!u){login();return}if(!u.emailVerified){confirmar(u);return}tela.innerHTML="<p>Abrindo…</p>";
+ let app=null;try{app=await db.collection("config").doc("app").get()}catch(e){if(e.code!=="permission-denied"){tela.innerHTML=`<div class="msg"></div>`;tela.firstChild.textContent=erro(e);return}}
+ if(!app){abreCliente(u);return}if(!app.exists||location.hash==="#pacote"){carga();return}abreOzean(app.data().html)}
+auth.onAuthStateChanged(abrir)}
+
+}
+</script>
+</body>
+</html>
