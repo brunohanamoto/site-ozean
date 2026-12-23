@@ -9,13 +9,13 @@ const quando = d => new Date(d).toLocaleString("pt-BR", { dateStyle: "short", ti
 // Coleção nova no painel: incluir aqui. A cópia também procura no próprio painel nomes que faltem nesta lista.
 const NOMES = {
   processos: "Importações", clientes: "Clientes", pendencias: "Minha mesa", comunicados: "Comunicações", respostas: "Respostas dos clientes",
-  pedidos: "Pedidos dos clientes", comprovantes: "Comprovantes", documentos: "Documentos", aprovacoes: "Aprovações de documentos",
+  pedidos: "Pedidos dos clientes", comprovantes: "Comprovantes", invenvios: "Invoices enviadas pelos clientes", documentos: "Documentos", aprovacoes: "Aprovações de documentos",
   mercado: "Mercado", viabilidades: "Formulários de viabilidade", contatos: "Contatos", cadastros: "Cadastros da extensão", saidas: "Saídas da lista de e-mails",
   auditorias: "Conferências de fechamento", config: "Configuração e painel interno", painel: "Painel do cliente", acessos: "Acessos dos clientes",
-  arquivos: "Arquivos dos documentos", anexos: "PDFs dos fechamentos", proformas: "Proformas", comparqs: "Arquivos dos comprovantes"
+  arquivos: "Arquivos dos documentos", anexos: "PDFs dos fechamentos", proformas: "Proformas", comparqs: "Arquivos enviados pelos clientes"
 };
-// arquivos guardados em partes, com id terminado em _00, _01…, e a coleção do registro a que cada um pertence
-const DONO = { arquivos: "documentos", anexos: "pendencias", proformas: "pedidos", comparqs: "comprovantes" }, PARTES = Object.keys(DONO);
+// arquivos guardados em partes, com id terminado em _00, _01…, e as coleções dos registros a que cada um pode pertencer
+const DONO = { arquivos: ["documentos"], anexos: ["pendencias"], proformas: ["pedidos"], comparqs: ["comprovantes", "invenvios"] }, PARTES = Object.keys(DONO);
 const REFEITAS = ["painel", "acessos"]; // o painel interno refaz estas ao abrir; restaurá-las poderia devolver um acesso já retirado
 const nomeCol = c => NOMES[c] || c;
 
@@ -106,7 +106,7 @@ function compara(copia, atual) {
   for (const k of copia.keys()) if (parte(k)) { const g = k.slice(0, -3); grupos.set(g, [...(grupos.get(g) || []), k]); }
   const difere = k => atual.get(k) !== copia.get(k), regs = [...copia].filter(([k]) => !parte(k) && !REFEITAS.includes(k.split("/")[0])), partesDe = new Map();
   for (const [g, ks] of grupos) {
-    const [c, gid] = g.split("/"), usam = regs.filter(([k, j]) => k === DONO[c] + "/" + gid || j.includes(`"${gid}"`)).map(([k]) => k), donos = usam.filter(k => k.startsWith(DONO[c] + "/"));
+    const [c, gid] = g.split("/"), usam = regs.filter(([k, j]) => DONO[c].some(d => k === d + "/" + gid) || j.includes(`"${gid}"`)).map(([k]) => k), donos = usam.filter(k => DONO[c].includes(k.split("/")[0]));
     for (const k of donos.length ? donos : usam) partesDe.set(k, [...(partesDe.get(k) || []), ...ks]);
     if (!usam.length) { const P = ks.filter(difere); if (P.length) U.push({ k: "", c, id: gid, P, tipo: "arquivo" }); }
   }
@@ -120,7 +120,7 @@ function compara(copia, atual) {
 function rotulo(u, copia) {
   if (u.k === "config/app") return "Painel interno, versão " + (JSON.parse(copia.get(u.k)).versao || "sem nome");
   const d = u.k ? JSON.parse(copia.get(u.k)) : {}, t = v => typeof v === "string" || typeof v === "number" ? String(v) : "";
-  return [t(d.cliente), t(d.numero), t(d.titulo) || t(d.produto) || t(d.nome) || t(d.assunto) || t(d.texto)].filter(Boolean).join(" · ").slice(0, 160) || u.id;
+  return [t(d.cliente), t(d.numero), t(d.titulo) || t(d.produto) || t(d.arq?.nome) || t(d.nome) || t(d.assunto) || t(d.texto)].filter(Boolean).join(" · ").slice(0, 160) || u.id;
 }
 
 /* restauração: grava só o que foi marcado, não apaga nada e confere cada registro depois de gravar */
