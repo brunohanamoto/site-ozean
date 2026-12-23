@@ -43,20 +43,25 @@ window.ozCena = function (canvas, aoDesenhar) {
   const marca = new T.TextureLoader().load('logo-branco.webp', () => pede()); marca.colorSpace = T.SRGBColorSpace; marca.anisotropy = 8;
   const preto = metal(0x20262b, { roughness: .6 }), piso = new T.MeshStandardMaterial({ color: 0x8a6a48, roughness: .9 }), aco = metal(0xaeb8bf, { metalness: .7, roughness: .3 });
 
+  /* logo: largura em metros e um pedaço por fatia; poeLogo leva o centro para cx, medido a partir do meio do contêiner */
+  const LOGO = 5.4, logos = []; let logoEm = null;
+  function poeLogo(cx) {
+    if (logoEm !== null && Math.abs(cx - logoEm) < .002) return; logoEm = cx;
+    for (const { d, x0, comp } of logos) {
+      const a = Math.max(x0, cx - LOGO / 2), b = Math.min(x0 + comp, cx + LOGO / 2); d.visible = b > a; if (!d.visible) continue;
+      const P = d.geometry.attributes.position, U = d.geometry.attributes.uv, m = x0 + comp / 2, u = x => (x - cx) / LOGO + .5;
+      for (const k of [0, 2]) { P.setX(k, a - m); U.setX(k, u(a)); P.setX(k + 1, b - m); U.setX(k + 1, u(b)); } P.needsUpdate = U.needsUpdate = true; d.geometry.computeBoundingSphere();
+    }
+  }
   /* fatia de contêiner: laterais, teto, piso, vigas e as duas tampas internas */
   function fatia(comp, m, x0, total, logo, A) {
     const g = new T.Group(), m2 = m.clone(); m2.side = 2;
     for (const s of [1, -1]) {
       const c = new T.Mesh(chapa(comp, A - .3), m2); c.position.set(0, .16, s * (L / 2 - .02)); if (s < 0) c.rotation.y = Math.PI; c.castShadow = c.receiveShadow = true; g.add(c);
       caixa(comp, .16, .1, m, 0, .08, s * (L / 2 - .05), g); caixa(comp, .12, .1, m, 0, A - .08, s * (L / 2 - .05), g);
-      if (logo) {
-        const W = 5.4, H = W * 335 / 1372, cx = s * .5 /* meio metro para compensar a perspectiva e parecer no centro */, a = Math.max(x0, cx - W / 2), b = Math.min(x0 + comp, cx + W / 2);
-        if (b > a) {
-          const pg = new T.PlaneGeometry(b - a, H), uv = pg.attributes.uv, u = q => s > 0 ? (q - cx + W / 2) / W : 1 - (q - cx + W / 2) / W;
-          const e = s > 0 ? [u(a), u(b)] : [u(b), u(a)]; uv.setX(0, e[0]); uv.setX(2, e[0]); uv.setX(1, e[1]); uv.setX(3, e[1]);
-          const d = new T.Mesh(pg, new T.MeshStandardMaterial({ map: marca, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
-          d.position.set((a + b) / 2 - x0 - comp / 2, A / 2, s * (L / 2 - .008)); if (s < 0) d.rotation.y = Math.PI; g.add(d);
-        }
+      if (logo && s > 0) {
+        const d = new T.Mesh(new T.PlaneGeometry(1, LOGO * 250 / 1024), new T.MeshStandardMaterial({ map: marca, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
+        d.position.set(0, A / 2, L / 2 - .008); g.add(d); logos.push({ d, x0, comp });
       }
     }
     const t = new T.Mesh(chapa(comp, L - .12, .32, .03), m2); t.rotation.x = -Math.PI / 2; t.position.set(0, A - .04, L / 2 - .06); t.castShadow = true; g.add(t);
@@ -145,9 +150,13 @@ window.ozCena = function (canvas, aoDesenhar) {
     const a = suave((p - 3.45) / .4), sai = suave((p - 3.62) / .38); p40.portas.forEach((d, k) => d.rotation.y = (k ? -1 : 1) * a * 1.95);
     carga.forEach((g, k) => { g.visible = a > .01; const fim = [[9.6, 1.5], [9.9, -1], [12.2, .5], [4.9, 0]][k], ini = 4.9 - k * 1.8; g.position.set(k === 3 ? 4.9 : mix(ini, fim[0], sai), k === 3 ? .1 : mix(.1, -.05, sai), k === 3 ? 0 : fim[1] * suave((sai - .45) / .55)); });
     /* câmera */
-    const larg = W / H, d = q[2] * (v ? Math.max(1, .5 / larg) * 1.75 : Math.max(1, 1.6 / larg)), giro = p < 1 ? Math.sin(tempo * .25) * .03 : 0;
+    /* celular com tela baixa: o título ocupa mais da altura, então a cena recua e desce um pouco */
+    const larg = W / H, livre = v && W < 760 ? Math.min(1.45, Math.max(1, .6 * H / Math.max(1, H - (H > 560 ? 320 : 275)))) : 1, d = q[2] * (v ? Math.max(1, .5 / larg) * 1.75 * livre : Math.max(1, 1.6 / larg)), giro = p < 1 ? Math.sin(tempo * .25) * .03 : 0;
     cam.position.set(q[3] + Math.sin(q[0] + giro) * Math.cos(q[1]) * d, q[4] + Math.sin(q[1]) * d, q[5] + Math.cos(q[0] + giro) * Math.cos(q[1]) * d); cam.lookAt(q[3], q[4], q[5]);
-    cam.setViewOffset(W, H, 0, q[6] * H, W, H); cam.updateMatrixWorld();
+    cam.setViewOffset(W, H, 0, (q[6] - (livre - 1) * .16) * H, W, H); cam.updateMatrixWorld();
+    /* a perspectiva aumenta o lado mais próximo: acha o ponto em que o logo fica no meio da lateral como ela aparece na tela */
+    const tela = x => ponto(p40.position.x + x, A / 2, p40.position.z + L / 2)[0], meio = (tela(-C / 2) + tela(C / 2)) / 2; let x1 = -2, x2 = 2;
+    for (let k = 0; k < 14; k++) { const x = (x1 + x2) / 2; if ((tela(x - LOGO / 2) + tela(x + LOGO / 2)) / 2 < meio) x1 = x; else x2 = x; } poeLogo((x1 + x2) / 2);
   }
   const ponto = (x, y, z) => { v3.set(x, y, z).project(cam); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; };
   function desenha(agora) {
