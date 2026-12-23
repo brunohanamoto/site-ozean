@@ -598,13 +598,26 @@ function abreCliente(u){let solta=null,de="";const falha=e=>{tela.innerHTML=`<di
  db.collection("invenvios").where("email","==",u.email).onSnapshot(s=>{IES=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.criado?.seconds||9e9)-(b.criado?.seconds||9e9));cliente()},()=>{}),
  db.collection("acessos").doc(u.email).onSnapshot(s=>{ACC=s.exists?s.data():null;if((ACC?.cliente||"")!==de){solta?.();solta=null;PEDS=[];de=ACC?.cliente||"";if(de)solta=db.collection("pedidos").where("cliente","==",de).onSnapshot(q=>{PEDS=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.criado?.seconds||9e9)-(a.criado?.seconds||9e9));cliente()},()=>{PEDS=[];cliente()})}cliente()},()=>{}),()=>solta?.())}
 
-function abreOzean(html){interno=true;const base={publica:true,collection:n=>{const c=db.collection(n);return{doc:i=>{const d=c.doc(i);return{set:x=>d.set(x),delete:()=>d.delete()}},onSnapshot:(f,g)=>c.onSnapshot(f,g),get:()=>c.get()}}};
- window.claude={use:async n=>n==="db"?base:null};const s=html.replace("</nav>",'<button id="ozsair" style="margin-left:auto">Sair</button></nav>');document.open();document.write(s);document.close();document.getElementById("ozsair").onclick=()=>auth.signOut().then(()=>location.reload())}
+function abreOzean(html){interno=true;const base={publica:true,collection:n=>{const c=db.collection(n);return{doc:i=>{const d=c.doc(i);return{set:x=>n==="clientes"&&vistos[i]?soMudou(d,vistos[i],x):d.set(x),delete:()=>d.delete()}},onSnapshot:(f,g)=>n==="clientes"?c.onSnapshot(...guarda(f,g)):c.onSnapshot(f,g),get:()=>c.get()}}};
+ const vistos={},ve=f=>s=>{for(const k in vistos)delete vistos[k];s.docs.forEach(d=>vistos[d.id]=d.data());f(s)};
+ const guarda=(f,g)=>typeof f==="function"?[ve(f),g]:[f,{...g,next:ve(g.next)}];
+ const soMudou=(d,a,x)=>{const m={};for(const k of new Set([...Object.keys(a),...Object.keys(x)]))if(JSON.stringify(a[k])!==JSON.stringify(x[k]))m[k]=k in x?x[k]:firebase.firestore.FieldValue.delete();return Object.keys(m).length?d.update(m):Promise.resolve()};
+ window.claude={use:async n=>n==="db"?base:null};const s=html.replace("</nav>",'<button id="ozsair" style="margin-left:auto">Sair</button></nav>');document.open();document.write(s);document.close();document.getElementById("ozsair").onclick=()=>auth.signOut().then(()=>location.reload());cadastro()}
+function cadastro(){const espera={},sujo=i=>i.type!=="checkbox"&&i.value!==i.defaultValue;
+ document.addEventListener("change",e=>{const i=e.target,b=i.closest?.("#avcli [data-cl]");if(!b||!i.dataset.k)return;
+  if(i.type!=="checkbox")i.defaultValue=i.value;
+  for(const o of b.querySelectorAll("input[data-k]"))if(o!==i&&sujo(o))o.dispatchEvent(new Event("change",{bubbles:true}));
+  const m=b.querySelector("[data-k=email]"),id=m.id.slice(3),quer=m.value.trim(),nome=b.dataset.cl;clearTimeout(espera[id]);
+  espera[id]=setTimeout(async()=>{let t;try{const x=(await db.collection("clientes").doc(id).get({source:"server"})).data()||{};
+   t=(x.email||"")===quer?`${nome}, gravado: ${x.email||"sem e-mail"}, ${x.acesso?"pode entrar no painel":"sem acesso ao painel"}.`:`${nome}: o e-mail não foi gravado. No cadastro está ${x.email||"vazio"}. Tente de novo.`}
+   catch(x){t=`${nome}: não deu para conferir a gravação. Veja a internet e tente de novo.`}window.toast?.(t)},2500)},true)}
 function carga(){tela.innerHTML=`<div class="entrar"><h1>Atualizar a plataforma</h1><p>Escolha o pacote preparado para a Ozean. Os dados que já estão na base não são alterados.</p><label for="pc">Pacote</label><input id="pc" type="file" accept="application/json,.json"><p id="ms" role="status"></p></div>`;
  $("#pc").onchange=async e=>{const m=t=>$("#ms").textContent=t;try{const p=JSON.parse(await e.target.files[0].text());let n=0;const cols={};for(const d of p.docs||[])(cols[d.col]??=[]).push(d);
   for(const c in cols){m(`Conferindo ${c}…`);const tem=new Set((await db.collection(c).get()).docs.map(x=>x.id)),nov=cols[c].filter(d=>!tem.has(d.id));for(let i=0;i<nov.length;i+=200){const w=db.batch();nov.slice(i,i+200).forEach(d=>w.set(db.collection(c).doc(d.id),d.data));await w.commit()}n+=nov.length}
   if(p.html)await db.collection("config").doc("app").set({html:p.html,versao:p.versao||""});m(`Pronto: ${n} registros novos.`);setTimeout(()=>{history.replaceState(null,"",location.pathname);location.reload()},1500)}catch(err){m(erro(err))}}}
 async function abrir(u){if(interno){if(!u)location.reload();return}parar();quem(u);if(!u){login();return}if(!u.emailVerified){confirmar(u);return}tela.innerHTML="<p>Abrindo…</p>";
+ try{if(!(await u.getIdTokenResult()).claims.email_verified)await u.getIdToken(true)}catch(e){if(auth.currentUser!==u)return;tela.innerHTML=`<div class="entrar"><h1>Não conseguimos abrir agora</h1><p>Confira a sua internet e recarregue a página. Se continuar, toque em Sair e entre de novo.</p></div>`;return}
+ if(auth.currentUser!==u)return;
  let app=null;try{app=await db.collection("config").doc("app").get()}catch(e){if(e.code!=="permission-denied"){tela.innerHTML=`<div class="msg"></div>`;tela.firstChild.textContent=erro(e);return}}
  if(!app){abreCliente(u);return}if(!app.exists||location.hash==="#pacote"){carga();return}abreOzean(app.data().html)}
 auth.onAuthStateChanged(abrir)}
