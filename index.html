@@ -4,69 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ozean Comex | Consultoria de importação</title>
-<meta name="description" content="Ozean Comex: consultoria de importação do estudo de viabilidade ao desembaraço, com acompanhamento de cada processo.">
-<style>
-:root{--ink:#0f2433;--mute:#5a6b78;--blue:#29b5d6;--deep:#0d6aa8;--bg:#f5f8fa;--line:#dbe4ea}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-header img{height:34px}
-.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none}
-.btn.main{background:var(--deep);color:#fff}.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-.hero{padding:88px 0 72px;background:linear-gradient(180deg,#fff, var(--bg))}
-.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 18px;max-width:760px}
-.hero p{font-size:19px;color:var(--mute);max-width:640px;margin:0 0 28px}
-.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:64px 0}h2{font-size:28px;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}
-.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--mute)}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.steps li{counter-increment:s;padding-left:48px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
-.contact{background:var(--ink);color:#fff}.contact p{color:#b9c8d3}.contact a{color:#7fd6ea}
-footer{padding:24px 0;color:var(--mute);font-size:14px}
-</style>
+<meta name="claude:search" content="Página inicial de uma consultoria de importação. Um contêiner 3D acompanha a rolagem: abre em fatias para mostrar o custo, compara tamanhos de carga, embarca em um navio e entrega no estoque. Tem serviços, painel de acompanhamento, dúvidas e pedido de análise de viabilidade.">
+<meta name="description" content="Consultoria de importação do estudo de viabilidade à entrega: custo, fornecedor, frete, despacho e acompanhamento de cada processo.">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:title" content="Ozean Comex, consultoria de importação">
+<meta property="og:description" content="Do fornecedor ao seu estoque, com a conta feita antes da compra.">
+<meta property="og:image" content="https://ozeancomex.com.br/capa.jpg">
+<meta property="og:url" content="https://ozeancomex.com.br/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header><div class="wrap">
-  <img src="logo-ozean.png" alt="Ozean">
-  <a class="btn ghost" href="/app/">Acessar a plataforma</a>
-</div></header>
-
-<div class="hero"><div class="wrap">
-  <h1>Importe com quem acompanha cada etapa do seu processo.</h1>
-  <p>Da viabilidade ao desembaraço: estudo de custo, cotação de frete, escolha do despachante, conferência do fechamento e acompanhamento até a mercadoria chegar.</p>
-  <div class="actions">
-    <a class="btn main" href="mailto:contato@ozeancomex.com.br?subject=Quero%20uma%20an%C3%A1lise%20de%20viabilidade">Pedir análise de viabilidade</a>
-    <a class="btn ghost" href="#como">Como funciona</a>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a href="#inicio" class="marca"><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"></a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="pilula" href="app/">Entrar</a>
+    <button id="abre" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><i></i><i></i></button>
   </div>
-</div></div>
+</header>
 
-<section><div class="wrap">
-  <h2>O que fazemos</h2>
-  <div class="grid">
-    <div class="card"><h3>Viabilidade</h3><p>Simulação completa em LCL, FCL 20' e FCL 40', com o cenário mais viável indicado e o motivo.</p></div>
-    <div class="card"><h3>Fornecedor na China</h3><p>Pesquisa e validação de fornecedores para quem ainda não tem com quem comprar.</p></div>
-    <div class="card"><h3>Frete e despacho</h3><p>Cotação com agentes e despachantes de confiança, comparados por custo real histórico.</p></div>
-    <div class="card"><h3>Acompanhamento</h3><p>Prazo, caixa, custo e documentos de cada processo, com o próximo passo e a data para fazê-lo.</p></div>
+<main id="conteudo">
+<section class="historia" id="inicio" aria-label="Como a Ozean acompanha a sua importação">
+  <div class="palco" id="palco">
+    <img class="reserva" src="capa.jpg" alt="Contêiner azul com a marca Ozean">
+    <canvas id="tela3d" aria-hidden="true"></canvas>
+
+    <div class="cap" data-c="0">
+      <h1>Sua importação, do fornecedor ao seu estoque.</h1>
+      <p>A Ozean faz a conta antes da compra e acompanha cada etapa até a entrega.</p>
+      <div class="acoes"><a class="btn" href="#contato">Pedir análise de viabilidade</a><a class="lk" href="#servicos">Ver os serviços</a></div>
+    </div>
+    <div class="cap" data-c="1">
+      <h2>Primeiro, a conta inteira.</h2>
+      <p>O preço do fornecedor é só uma parte. A viabilidade mostra o custo de cada unidade já no seu estoque.</p>
+    </div>
+    <div class="cap" data-c="2">
+      <h2>Depois, o tamanho certo.</h2>
+      <p>Comparamos três cenários, indicamos o mais viável para o seu volume e explicamos o motivo.</p>
+    </div>
+    <div class="cap noite" data-c="3">
+      <h2>Então, o mar.</h2>
+      <p>Reserva, seguro, documentos e data de chegada. Você sabe onde a carga está e qual é o próximo passo.</p>
+    </div>
+    <div class="cap" data-c="4">
+      <h2>Por fim, o seu estoque.</h2>
+      <p>Carga liberada, entregue e com as contas fechadas, cada despesa conferida com o comprovante.</p>
+    </div>
+
+    <ul class="etq" id="etqConta" aria-label="Exemplo de composição do custo">
+      <li><b>49%</b>Mercadoria</li><li><b>7%</b>Frete e seguro</li><li><b>37%</b>Impostos</li><li><b>7%</b>Despesas no Brasil</li>
+    </ul>
+    <ul class="etq" id="etqTam" aria-label="Cenários de carga">
+      <li><b>LCL</b>até 10 m³, dividindo o contêiner</li><li><b>FCL 20'</b>cerca de 28 m³</li><li><b>FCL 40'</b>cerca de 58 m³</li>
+    </ul>
+    <p class="obs" id="obsConta">Exemplo ilustrativo de uma carga em contêiner de 20 pés. A proporção muda com o produto, o volume e o câmbio.</p>
+    <ol class="trilha" id="trilha" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
   </div>
-</div></section>
+</section>
 
-<section id="como" style="background:var(--bg)"><div class="wrap">
-  <h2>Como funciona</h2>
-  <ol class="steps">
-    <li><strong>Você conta o produto e o volume.</strong> Montamos a simulação de custo até o seu estoque.</li>
-    <li><strong>Escolhemos juntos o cenário.</strong> Frete, despachante e prazo, com as cotações e a validade de cada uma.</li>
-    <li><strong>Acompanhamos o processo.</strong> Booking, embarque, chegada, registro e fechamento, conferido ponto a ponto.</li>
-  </ol>
-</div></section>
+<section class="frase"><p id="frase">Importar tem muitas etapas, muitos custos e muita gente envolvida. A Ozean junta tudo em um só lugar, confere cada número e diz o que fazer, até quando e por quê.</p></section>
 
-<section class="contact"><div class="wrap">
-  <h2>Fale com a Ozean</h2>
-  <p>Escreva para <a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a> contando o produto que quer importar.</p>
-</div></section>
+<section class="servicos" id="servicos">
+  <h2 class="tit sobe">O que fazemos por você.</h2>
+  <div class="blocos">
+    <article class="bl b-conta sobe">
+      <div><h3>Viabilidade</h3><p>O custo por unidade em três cenários, com impostos, frete e despesas.</p></div>
+      <div class="fig barras" role="img" aria-label="Exemplo: custo por unidade de R$ 51,90 em LCL, R$ 44,70 em contêiner de 20 pés e R$ 41,19 em contêiner de 40 pés">
+        <div style="--h:100%"><b>R$ 51,90</b><i></i><span>LCL</span></div><div style="--h:86%"><b>R$ 44,70</b><i></i><span>FCL 20'</span></div><div class="win" style="--h:79%"><b>R$ 41,19</b><i></i><span>FCL 40'</span></div>
+      </div>
+      <small>Exemplo ilustrativo, custo por unidade.</small>
+    </article>
+    <article class="bl b-china sobe">
+      <div><h3>Fornecedor na China</h3><p>Pesquisa e validação para quem ainda não tem com quem comprar.</p></div>
+      <div class="fig fichas" aria-hidden="true">
+        <div><span>Fabricante A</span><em>Certificado do produto</em><em>Amostra aprovada</em><em>Pedido mínimo atende</em></div>
+        <div><span>Fabricante B</span><em>Certificado do produto</em><em class="x">Pedido mínimo alto</em></div>
+      </div>
+    </article>
+    <article class="bl b-frete sobe">
+      <div><h3>Frete e despachante</h3><p>Cotações lado a lado, com a validade de cada uma e o custo real de operações anteriores.</p></div>
+      <div class="fig" aria-hidden="true"><svg viewBox="0 0 520 210"><path class="rota" d="M30 160C130 160 150 40 260 52S390 176 490 118" pathLength="1"/><path class="rota2" d="M30 160C130 160 150 40 260 52S390 176 490 118" pathLength="1"/><circle cx="30" cy="160" r="9"/><circle cx="260" cy="52" r="6"/><circle cx="490" cy="118" r="9"/><text x="30" y="194" text-anchor="start">Ningbo</text><text x="260" y="30" text-anchor="middle">Singapura</text><text x="490" y="152" text-anchor="end">Santos</text></svg></div>
+    </article>
+    <article class="bl b-nota sobe">
+      <div><h3>Fechamento conferido</h3><p>Cada cobrança comparada com o comprovante e com o que foi previsto.</p></div>
+      <div class="fig nota" aria-hidden="true"><p><span>Armazenagem</span><b>confere</b></p><p><span>Impostos</span><b>confere</b></p><p><span>Taxas locais</span><b>confere</b></p><p class="x"><span>Lavagem do contêiner</span><b>pedir comprovante</b></p></div>
+    </article>
+  </div>
+</section>
 
-<footer><div class="wrap">© 2026 Ozean Comex · ozeancomex.com.br</div></footer>
+<section class="painel" id="painel">
+  <div class="sobe"><h2 class="tit">A carga está longe.<br>A informação, não.</h2><p>Etapa, datas, custos, documentos e avisos de cada importação, no computador ou no celular.</p><a class="btn claro" href="app/">Entrar na plataforma</a></div>
+  <div class="aparelho" id="aparelho" role="img" aria-label="Tela do painel do cliente com uma importação em trânsito, em dados de exemplo">
+    <div class="jan">
+      <div class="jan-topo"><img src="logo-ozean.webp" alt="" width="720" height="176"><span>Sua importação</span></div>
+      <div class="jan-hero"><p>Luminárias de mesa, nº 12</p><strong>Sua carga está a caminho</strong><div><span>Embarque<b>04/01</b></span><span>Chegada prevista<b>12/02</b></span><span>Transporte<b>Contêiner 20'</b></span></div></div>
+      <ol class="jan-et"><li class="ok">Pedido</li><li class="ok">Produção</li><li class="ok">Embarque</li><li class="now">Trânsito</li><li>Desembaraço</li><li>Entrega</li></ol>
+      <div class="jan-col"><div><h4>O que vem a seguir</h4><p>Deixe separado o valor dos impostos. Sem ele, a declaração não é registrada quando a carga chega.</p></div><div><h4>Documentos</h4><p>Fatura comercial<br>Lista de volumes<br>Conhecimento de embarque</p></div></div>
+    </div>
+    <small>Tela com dados de exemplo.</small>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <h2 class="tit sobe">Dúvidas de quem vai importar.</h2>
+  <div class="sobe">
+    <details><summary>Preciso ter Radar para importar?</summary><p>Sim. O Radar é a habilitação da empresa na Receita Federal para operar no comércio exterior e precisa estar habilitado antes do embarque.</p></details>
+    <details><summary>Ainda não tenho fornecedor. Dá para começar?</summary><p>Dá. A Ozean pesquisa e valida fornecedores na China para o seu produto, e a análise de viabilidade usa os preços encontrados.</p></details>
+    <details><summary>O que é LCL e FCL?</summary><p>No LCL a sua carga divide o contêiner com a de outras empresas. No FCL o contêiner é só seu, de 20 ou de 40 pés. O LCL costuma servir para volumes pequenos, e o contêiner cheio dilui melhor os custos fixos.</p></details>
+    <details><summary>O preço do frete fica garantido?</summary><p>Cada cotação de frete tem uma validade. Informamos a data junto com o valor e cotamos de novo se ela vencer antes do embarque.</p></details>
+    <details><summary>O que preciso mandar para a análise?</summary><p>O produto, com foto ou link, e a quantidade que pretende comprar. Se já tiver, envie também a cotação do fornecedor, com medidas e peso das caixas.</p></details>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="sobe"><h2 class="tit">Conte o que você quer importar.</h2><p>Escreva para <a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a> ou preencha aqui. O botão abre o seu e-mail com a mensagem pronta.</p></div>
+  <form id="pedido" class="sobe">
+    <label for="f-prod">Produto</label><input id="f-prod" required placeholder="Ex.: luminária de mesa LED">
+    <label for="f-qtd">Quantidade ou volume</label><input id="f-qtd" placeholder="Ex.: 3.000 unidades">
+    <label for="f-forn">Já tem fornecedor?</label><select id="f-forn"><option>Ainda não</option><option>Sim, com cotação</option><option>Sim, sem cotação</option></select>
+    <button class="btn">Preparar e-mail</button><p id="f-msg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><div><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"><p>Consultoria de importação</p></div><nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#duvidas">Dúvidas</a><a href="app/">Plataforma</a><a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a></nav><small>© 2026 Ozean Comex</small></footer>
+<script src="three.min.js" defer></script>
+<script src="cena.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
