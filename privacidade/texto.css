@@ -1,0 +1,2 @@
+.texto{max-width:720px;margin:auto;padding:clamp(100px,12vw,150px) 22px 110px}.texto h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:800;margin-bottom:18px}.texto h2{font-size:26px;line-height:1.2;margin:42px 0 12px}
+.texto p{margin:0 0 14px}.texto ul{list-style:disc;padding-left:22px;display:grid;gap:8px;margin:0 0 14px}.texto li p{margin:0}
