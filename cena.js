@@ -2,7 +2,7 @@
    window.ozCena(canvas, {aoDesenhar}) devolve {ir(p), tamanho(), pausa(bool)}, com p de 0 a 5:
    0 abertura · 1 conta · 2 cenário · 3 mar · 4 estoque (cada número é um capítulo parado). */
 window.ozCena = function (canvas, aoDesenhar) {
-  const T = THREE, C = 12.19, A = 2.59, L = 2.44;
+  const T = THREE, C = 12.192, L = 2.438, A = 2.896, A20 = 2.591; /* medidas externas em metros: 40' HC e NOR com 2,896 de altura, 20' com 2,591 */
   const COR = { azul: 0x0d6aa8, ciano: 0x29b6d6, noite: 0x0a3550, claro: 0xbfe6f0, chao: 0xf5f5f7, mar: 0x052a42 };
   const cor = h => new T.Color(h), lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const suave = t => { t = lim(t); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
@@ -44,18 +44,18 @@ window.ozCena = function (canvas, aoDesenhar) {
   const preto = metal(0x20262b, { roughness: .6 }), piso = new T.MeshStandardMaterial({ color: 0x8a6a48, roughness: .9 }), aco = metal(0xaeb8bf, { metalness: .7, roughness: .3 });
 
   /* fatia de contêiner: laterais, teto, piso, vigas e as duas tampas internas */
-  function fatia(comp, m, x0, total, logo) {
+  function fatia(comp, m, x0, total, logo, A) {
     const g = new T.Group(), m2 = m.clone(); m2.side = 2;
     for (const s of [1, -1]) {
       const c = new T.Mesh(chapa(comp, A - .3), m2); c.position.set(0, .16, s * (L / 2 - .02)); if (s < 0) c.rotation.y = Math.PI; c.castShadow = c.receiveShadow = true; g.add(c);
       caixa(comp, .16, .1, m, 0, .08, s * (L / 2 - .05), g); caixa(comp, .12, .1, m, 0, A - .08, s * (L / 2 - .05), g);
       if (logo) {
-        const W = 5.4, H = W * 335 / 1372, cx = s > 0 ? -1.6 : 1.6, a = Math.max(x0, cx - W / 2), b = Math.min(x0 + comp, cx + W / 2);
+        const W = 5.4, H = W * 335 / 1372, cx = s * .5 /* meio metro para compensar a perspectiva e parecer no centro */, a = Math.max(x0, cx - W / 2), b = Math.min(x0 + comp, cx + W / 2);
         if (b > a) {
           const pg = new T.PlaneGeometry(b - a, H), uv = pg.attributes.uv, u = q => s > 0 ? (q - cx + W / 2) / W : 1 - (q - cx + W / 2) / W;
           const e = s > 0 ? [u(a), u(b)] : [u(b), u(a)]; uv.setX(0, e[0]); uv.setX(2, e[0]); uv.setX(1, e[1]); uv.setX(3, e[1]);
           const d = new T.Mesh(pg, new T.MeshStandardMaterial({ map: marca, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
-          d.position.set((a + b) / 2 - x0 - comp / 2, A * .53, s * (L / 2 - .008)); if (s < 0) d.rotation.y = Math.PI; g.add(d);
+          d.position.set((a + b) / 2 - x0 - comp / 2, A / 2, s * (L / 2 - .008)); if (s < 0) d.rotation.y = Math.PI; g.add(d);
         }
       }
     }
@@ -64,13 +64,13 @@ window.ozCena = function (canvas, aoDesenhar) {
     g.tampas = [-1, 1].map(s => { const k = caixa(.04, A - .1, L - .06, m, s * (comp / 2 - .02), A / 2, 0, g); k.visible = false; return k; });
     return g;
   }
-  const canto = (g, x) => { for (const z of [-1, 1]) { caixa(.16, A, .16, g.m, x, A / 2, z * (L / 2 - .08), g); for (const y of [.07, A - .05]) caixa(.2, .14, .18, preto, x, y, z * (L / 2 - .08), g); } };
+  const canto = (g, x, A) => { for (const z of [-1, 1]) { caixa(.16, A, .16, g.m, x, A / 2, z * (L / 2 - .08), g); for (const y of [.07, A - .05]) caixa(.2, .14, .18, preto, x, y, z * (L / 2 - .08), g); } };
 
-  function conteiner(total, partes, c, logo) {
+  function conteiner(total, partes, c, logo, A) {
     const g = new T.Group(); g.m = metal(c); g.fatias = []; let x = -total / 2;
     partes.forEach((p, i) => {
-      const w = total * p, m = metal(c), f = fatia(w, m, x, total, logo); f.m = m; f.x0 = x + w / 2; f.position.x = f.x0; f.w = w;
-      const k = new T.Group(); k.m = m; if (!i) { canto(k, -w / 2 + .08); caixa(.05, A - .2, L - .2, m, -w / 2 + .05, A / 2, 0, k); } if (i === partes.length - 1) canto(k, w / 2 - .08); f.add(k);
+      const w = total * p, m = metal(c), f = fatia(w, m, x, total, logo, A); f.m = m; f.x0 = x + w / 2; f.position.x = f.x0; f.w = w;
+      const k = new T.Group(); k.m = m; if (!i) { canto(k, -w / 2 + .08, A); caixa(.05, A - .2, L - .2, m, -w / 2 + .05, A / 2, 0, k); } if (i === partes.length - 1) canto(k, w / 2 - .08, A); f.add(k);
       g.add(f); g.fatias.push(f); x += w;
     });
     /* portas com barras de travamento, na última fatia */
@@ -85,14 +85,23 @@ window.ozCena = function (canvas, aoDesenhar) {
   }
   /* caso real em LCL: mercadoria 41%, frete internacional 4%, impostos 32%, despesas no Brasil 23% */
   const PARTES = [.41, .04, .32, .23], CORES = [COR.azul, COR.claro, COR.ciano, COR.noite].map(cor);
-  const p40 = conteiner(C, PARTES, COR.azul, true); cena.add(p40);
-  const p20 = conteiner(6.06, [1], COR.ciano, false); cena.add(p20);
+  const p40 = conteiner(C, PARTES, COR.azul, true, A); cena.add(p40);
+  const p20 = conteiner(6.058, [1], COR.ciano, false, A20); cena.add(p20);
+  /* NOR: contêiner refrigerado que viaja desligado; a máquina fica virada para a câmera */
+  const nor = new T.Group(); cena.add(nor); {
+    const c = conteiner(C, [1], 0xc6d1d8, false, A); c.rotation.y = Math.PI; nor.add(c);
+    const x = C / 2, cinza = metal(0xc3ccd2), escuro = metal(0x2b363d, { roughness: .7 });
+    caixa(.1, A - .34, L - .36, cinza, x + .02, A / 2, 0, nor); caixa(.06, .95, L - .7, escuro, x + .08, A - .85, 0, nor);
+    for (const z of [-.45, .45]) { const o = new T.Mesh(new T.CylinderGeometry(.36, .36, .05, 28), cinza); o.rotation.z = Math.PI / 2; o.position.set(x + .13, A - .85, z); nor.add(o); }
+    for (let k = 0; k < 5; k++) caixa(.05, .04, L - .8, escuro, x + .08, .45 + k * .13, 0, nor);
+    caixa(.06, .42, .5, escuro, x + .08, 1.4, -.55, nor); caixa(.06, .42, .8, metal(COR.ciano), x + .08, 1.4, .4, nor);
+  }
 
   /* caixas de papelão: palete do LCL e carga que sai no final */
   const papelao = [0xc99a66, 0xbf8f5b, 0xd2a673].map(c => new T.MeshStandardMaterial({ color: c, roughness: .85 })), fita = new T.MeshStandardMaterial({ color: 0xe9dcc6, roughness: .6 });
   const pacote = (w, h, d, x, y, z, pai, i) => { const o = caixa(w - .02, h - .02, d - .02, papelao[i % 3], x, y, z, pai); const f = new T.Mesh(new T.BoxGeometry(w - .015, h - .015, .07), fita); o.add(f); return o; };
   const palete = (nx, ny, nz, s) => { const g = new T.Group(); caixa(nx * s, .1, nz * s, piso, 0, .1, 0, g); let i = 0; for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) for (let z = 0; z < nz; z++) pacote(s, s * .8, s, (x - (nx - 1) / 2) * s, .16 + s * .8 * (y + .5), (z - (nz - 1) / 2) * s, g, i++ * 7 + y); return g; };
-  const lcl = new T.Group(); [[-1, 0], [1, 0]].forEach(([x]) => { const g = palete(3, 3, 3, .5); g.position.x = x * .9; lcl.add(g); }); cena.add(lcl);
+  const lcl = new T.Group(); /* dois paletes que somam 10 m³ */ [-1, 1].forEach(x => { const g = palete(3, 3, 3, .614); g.position.x = x * .98; lcl.add(g); }); cena.add(lcl);
   const carga = [0, 1, 2, 3].map(() => { const g = palete(3, 4, 3, .56); cena.add(g); return g; });
 
   /* navio e mar */
@@ -116,19 +125,19 @@ window.ozCena = function (canvas, aoDesenhar) {
   onda(0);
 
   /* câmera em cada capítulo: [azimute, elevação, distância, alvo x, y, z, deslocamento vertical na tela] */
-  const V = [[.62, .2, 28.5, 0, 1.2, 0, -.255], [.0, .2, 33, 0, 1.2, 0, -.17], [.28, .27, 43, 0, 1.3, 0, -.17], [.72, .2, 150, 6, 2, 0, -.13], [1.12, .24, 32, 3.2, 1.1, 0, -.165]];
-  const VC = [[.84, .26, 25, 0, 1.2, 0, -.2], [.92, .62, 35, 0, 1.2, 0, -.13], [.42, .74, 40, 1.5, 1.3, -.4, -.14], [1.02, .27, 88, 6, 2, 0, -.1], [1.2, .34, 26, 5.4, 1.1, 0, -.17]];
+  const V = [[.62, .2, 28.5, 0, 1.2, 0, -.255], [.0, .2, 33, 0, 1.2, 0, -.17], [.26, .27, 58, .9, 1.3, 0, -.15], [.72, .2, 150, 6, 2, 0, -.13], [1.12, .24, 32, 3.2, 1.1, 0, -.165]];
+  const VC = [[.84, .26, 28.5, 0, 1.2, 0, -.2], [.92, .62, 35, 0, 1.2, 0, -.13], [.36, .76, 49, .8, 1.3, -.4, -.13], [1.02, .27, 88, 6, 2, 0, -.1], [1.2, .34, 26, 5.4, 1.1, 0, -.17]];
   let p = 0, alvo = 0, W = 1, H = 1, pausado = false, quadro = 0, tempo = 0, ult = 0; const v3 = new T.Vector3(), fundo = [cor(COR.chao), cor(0x0a4a75)];
 
   function monta() {
     const em = c => suave(1 - Math.abs(p - c) * 1.55), i = Math.min(3, Math.floor(p)), t = suave(p - i), base = W / H < .8 ? VC : V, q = base[i].map((a, k) => mix(a, base[i + 1][k], t));
     /* 1: abre em fatias */
     const s = em(1); let total = 0; const vao = 1.15 * s; p40.fatias.forEach((f, k) => { f.position.x = f.x0 + (k - 1.5) * vao; f.m.color.copy(CORES[0]).lerp(CORES[k], s); f.tampas.forEach(o => o.visible = s > .02); f.children.forEach(o => { if (o.material && o.material.side === 2) o.material.color.copy(f.m.color); }); });
-    /* 2: três tamanhos lado a lado, em profundidade no computador */
-    const e = em(2), v = W / H < .8; p20.visible = lcl.visible = e > .01;
-    p40.position.set(v ? 0 : 6.6 * e, 0, v ? -8.6 * e : 0); p20.position.set(v ? 0 : mix(-20, -4.6, e), 0, v ? mix(14, .4, e) : 0); lcl.position.set(v ? 0 : mix(-30, -11.4, e), 0, v ? mix(22, 8, e) : 0); [p20, lcl].forEach(o => o.scale.setScalar(Math.max(.001, e)));
+    /* 2: quatro opções lado a lado, em profundidade no computador */
+    const e = em(2), v = W / H < .8; p20.visible = lcl.visible = nor.visible = e > .01;
+    p40.position.set(v ? -2.4 * e : 13.1 * e, 0, v ? -10.2 * e : 0); nor.position.set(v ? 0 : mix(-18, -.5, e), 0, v ? mix(14, 0, e) : 0); p20.position.set(v ? 5 : mix(-28, -11.1, e), 0, v ? mix(24, 9.4, e) : 0); lcl.position.set(v ? -2.2 : mix(-36, -17.6, e), 0, v ? mix(24, 9.4, e) : 0); [p20, nor, lcl].forEach(o => o.scale.setScalar(Math.max(.001, e)));
     /* 3: o navio sobe por baixo do contêiner */
-    const n = lim(1 - Math.abs(p - 3) * 1.35), ns = suave(n); navio.visible = mar.visible = n > 0; navio.position.y = mix(-60, -7.16, ns); mar.position.y = mix(-66, -15.8, ns); chao.visible = ns < .5; matSombra.opacity = .17 * lim(1 - ns * 2.2);
+    const n = lim(1 - Math.abs(p - 3) * 1.35), ns = suave(n); navio.visible = mar.visible = n > 0; navio.position.y = mix(-60, -8.08, ns); mar.position.y = mix(-66, -16.72, ns); chao.visible = ns < .5; matSombra.opacity = .17 * lim(1 - ns * 2.2);
     cena.background.copy(fundo[0]).lerp(fundo[1], ns); cena.fog.color.copy(cena.background); cena.fog.near = mix(60, 120, ns); cena.fog.far = mix(260, 420, ns);
     const bal = Math.sin(tempo * .7) * .006 * ns; navio.rotation.z = bal; p40.rotation.z = bal;
     const S = sol.shadow.camera, k = mix(26, 90, ns); if (Math.abs(S.right - k) > .5) { S.left = -k; S.right = k; S.top = k * .8; S.bottom = -k * .8; S.far = 70 + 160 * ns; S.updateProjectionMatrix(); } sol.position.set(-9, 20, 13).multiplyScalar(1 + 3 * ns);
@@ -145,7 +154,7 @@ window.ozCena = function (canvas, aoDesenhar) {
     quadro = 0; const dt = Math.min(.05, (agora - ult) / 1000 || 0); ult = agora; const d = alvo - p; p = Math.abs(d) < .0005 ? alvo : p + d * Math.min(1, dt * 9 || .15);
     const vivo = p > 2.3 && p < 3.7; if (vivo) { tempo += dt; onda(tempo * 1.1); }
     monta(); r.render(cena, cam);
-    const at = p40.position; aoDesenhar({ p, fatias: p40.fatias.map((f, k) => W / H < .8 ? k === 3 ? ponto(f.position.x + .6, -2.9, 2.4) : ponto(f.position.x + .3, A + .7, -L / 2 - 1) : ponto(f.position.x, A + .35, 0)), tamanhos: [ponto(lcl.position.x, 2, lcl.position.z), ponto(p20.position.x, A + .4, p20.position.z - (W / H < .8 ? 1.2 : 0)), ponto(at.x, A + .4, at.z - (W / H < .8 ? 1.2 : 0))] });
+    const at = p40.position; aoDesenhar({ p, fatias: p40.fatias.map((f, k) => W / H < .8 ? k === 3 ? ponto(f.position.x + .6, -2.9, 2.4) : ponto(f.position.x + .3, A + .7, -L / 2 - 1) : ponto(f.position.x, A + .35, 0)), tamanhos: [ponto(lcl.position.x, 2.1, lcl.position.z - (W / H < .8 ? .9 : 0)), ponto(p20.position.x, A20 + .4, p20.position.z - (W / H < .8 ? 1.2 : 0)), ponto(nor.position.x, A + .4, nor.position.z - (W / H < .8 ? 1.2 : 0)), ponto(at.x, A + .4, at.z - (W / H < .8 ? 1.2 : 0))] });
     if (p !== alvo || vivo) pede();
   }
   function pede() { if (!quadro && !pausado) quadro = requestAnimationFrame(desenha); }

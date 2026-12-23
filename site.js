@@ -10,7 +10,7 @@ menu.onclick = e => e.target.closest('a') && alterna(false);
 addEventListener('keydown', e => e.key === 'Escape' && alterna(false));
 
 /* história em cinco capítulos: cada um segura um trecho parado e depois passa para o próximo */
-const hist = $('.historia'), caps = $$('.cap'), marcas = $$('#trilha li'), conta = $('#etqConta'), tam = $('#etqTam'), obs = $('#obsConta');
+const hist = $('.historia'), caps = $$('.cap'), marcas = $$('#trilha li'), conta = $('#etqConta'), tam = $('#etqTam'), obs = $('#obsConta'), obsTam = $('#obsTam');
 let cena = null;
 if (!pouco && window.THREE && window.ozCena) try { cena = window.ozCena($('#tela3d'), pinta); raiz.classList.add('tem3d'); } catch (e) { console.warn('Sem 3D neste navegador', e); }
 if (!cena) raiz.classList.add('calmo');
@@ -19,7 +19,7 @@ const avanco = () => { const b = hist.getBoundingClientRect(); return lim(-b.top
 function pinta({ p, fatias, tamanhos }) {
   caps.forEach((c, i) => { const d = p - i, o = lim(1 - Math.abs(d) * 2.9); c.style.opacity = o; c.style.visibility = o ? 'visible' : 'hidden'; c.style.transform = `translateY(${-d * 90}px)`; });
   const a = lim(1 - Math.abs(p - 1) * 4), b = lim(1 - Math.abs(p - 2) * 4);
-  conta.style.opacity = obs.style.opacity = a; tam.style.opacity = b;
+  conta.style.opacity = obs.style.opacity = a; tam.style.opacity = obsTam.style.opacity = b;
   const poe = (l, P) => [...l.children].forEach((e, i) => { const m = e.offsetWidth / 2 + 6; e.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, P[i][0]))}px,${P[i][1]}px) translateY(-100%)`; });
   if (a) poe(conta, fatias); if (b) poe(tam, tamanhos);
 }
