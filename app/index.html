@@ -201,7 +201,7 @@ const ETAPAS=[["cotacao","Cotação"],["simulacao","Simulação"],["pedido","Ped
 const EN=Object.fromEntries(ETAPAS);
 
 
-const SIMDEF={fob:0,qtd:0,cambio:5.4,frete:0,exw:0,ii:16,ipi:6.5,pis:2.1,cofins:9.65,icms:18,afrmm:8,iof:3.5,spread:7,siscomex:154.23,sda:0,armazenagem:0,taxas:0,honorarios:1800,freteNac:0,modal:"LCL"};
+const SIMDEF={fob:0,qtd:0,cambio:5.4,frete:0,exw:0,base:0,ii:16,ipi:6.5,pis:2.1,cofins:9.65,icms:18,afrmm:8,iof:3.5,spread:7,siscomex:154.23,sda:0,armazenagem:0,taxas:0,honorarios:1800,freteNac:0,modal:"LCL"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -213,9 +213,9 @@ const fdate=s=>s?s.split("-").reverse().join("/"):"—";
 
 
 function calc(s){s={...SIMDEF,...s};const c=+s.cambio,p=x=>(+x||0)/100;
- const fobR=s.fob*c,freteR=s.frete*c,exwR=s.exw*c,segR=(+s.seguro||0)*c,cif=fobR+freteR+exwR+segR;
+ const fobR=s.fob*c,freteR=s.frete*c,exwR=s.exw*c,segR=(+s.seguro||0)*c,cif=fobR+freteR+exwR+segR+(+s.base||0)*c;
  const ii=cif*p(s.ii),ipi=(cif+ii)*p(s.ipi),pis=cif*p(s.pis),cofins=cif*p(s.cofins);
- const mar=s.modal!=="Aéreo";const afrmm=mar&&freteR+exwR>0?(freteR+exwR)*p(s.afrmm)+20:0;
+ const mar=s.modal!=="Aéreo";const afrmm=mar&&+s.afrmm>0&&freteR+exwR>0?(freteR+exwR)*p(s.afrmm)+20:0;
  const sisc=+s.siscomex||0;const icms=(cif+ii+ipi+pis+cofins+sisc+afrmm)/(1-p(s.icms))*p(s.icms);
  const iof=(freteR+exwR)*p(s.iof),spread=(freteR+exwR)*p(s.spread);
  const L={mercadoria:fobR,frete:freteR,seguro:segR,exw:exwR,ii,ipi,pis,cofins,afrmm,icms,siscomex:sisc,sda:+s.sda||0,iof,spread,armazenagem:+s.armazenagem||0,taxas:+s.taxas||0,honorarios:+s.honorarios||0,freteNac:+s.freteNac||0};
@@ -290,10 +290,10 @@ let VISITA=0;function visita(){if(!VISITA){try{VISITA=(+localStorage.getItem("oz
 function dica(v,n,usadas){const D=dicasDe(v);if(!D.length)return"";const k=visita()-1+n;for(let j=0;j<D.length;j++){const t=D[(k+j)%D.length];if(!usadas.has(t)){usadas.add(t);return t}}return""}
 const LINHA=ETAPAS.filter(e=>!["concluido","parado"].includes(e[0]));
 
-function calcRef(s){s={...SIMDEF,...s};const b=calc(s).L,sisc=b.siscomex,af=b.afrmm,cif=b.mercadoria+b.frete+b.seguro+b.exw;
+function calcRef(s){s={...SIMDEF,...s};const b=calc(s).L,sisc=b.siscomex,af=b.afrmm,val=b.mercadoria+b.frete+b.seguro+b.exw,cif=val+(+s.base||0)*s.cambio;
  const novo=(cif+b.ii+sisc+af)*.105,icms=(cif+b.ii+sisc+af+novo)/(1-s.icms/100)*(s.icms/100);
  const resto=["sda","iof","spread","armazenagem","taxas","honorarios","freteNac"].reduce((a,k)=>a+b[k],0);
- const total=cif+b.ii+sisc+af+novo+icms+resto;return{total,unit:s.qtd?total/s.qtd:0,novo,icms}}
+ const total=val+b.ii+sisc+af+novo+icms+resto;return{total,unit:s.qtd?total/s.qtd:0,novo,icms}}
 
 
 
