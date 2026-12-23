@@ -8,9 +8,9 @@ const quando = d => new Date(d).toLocaleString("pt-BR", { dateStyle: "short", ti
 
 // Coleção nova no painel: incluir aqui. A cópia também procura no próprio painel nomes que faltem nesta lista.
 const NOMES = {
-  processos: "Importações", clientes: "Clientes", pendencias: "Minha mesa", comunicados: "Comunicações", respostas: "Respostas dos clientes",
+  processos: "Importações", clientes: "Clientes", pendencias: "Minha mesa", comunicados: "Avisos aos clientes", respostas: "Respostas dos clientes",
   pedidos: "Pedidos dos clientes", comprovantes: "Comprovantes", invenvios: "Invoices enviadas pelos clientes", documentos: "Documentos", aprovacoes: "Aprovações de documentos",
-  mercado: "Mercado", viabilidades: "Formulários de viabilidade", contatos: "Contatos", cadastros: "Cadastros da extensão", saidas: "Saídas da lista de e-mails",
+  mercado: "Notícias de importação", viabilidades: "Formulários de viabilidade", contatos: "Contatos", cadastros: "Cadastros da extensão", saidas: "Saídas da lista de e-mails",
   auditorias: "Conferências de fechamento", config: "Configuração e painel interno", painel: "Painel do cliente", acessos: "Acessos dos clientes",
   arquivos: "Arquivos dos documentos", anexos: "PDFs dos fechamentos", proformas: "Proformas", comparqs: "Arquivos enviados pelos clientes"
 };
