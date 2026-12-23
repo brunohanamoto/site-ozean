@@ -240,6 +240,54 @@ const PASSO={
  entrega:["Carga liberada, indo para o seu estoque","A nota de entrada acompanha a carga até você.","Entregar e conferir a carga","Conte os volumes e fotografe qualquer avaria antes de assinar o recebimento."],
  fechamento:["Fechando as contas do processo","Conferimos cada despesa com o comprovante e comparamos com o que foi previsto.","Receber a nota de despesas","Use o custo real do fechamento para acertar o preço de venda."],
  concluido:["Importação concluída","Carga entregue e contas fechadas.","Planejar a próxima compra","Veja quanto tempo levou da compra até a entrega para saber quando repor."]};
+const DICAS={
+ cotacao:["Conte onde o produto vai ser usado e se ele tem bateria, liga na tomada, toca alimentos ou é para crianças. Alguns produtos precisam de autorização antes do embarque.",
+  "Tem foto, ficha técnica ou catálogo? Envie para nós: a descrição detalhada ajuda a definir a classificação fiscal, que decide os impostos.",
+  "Pense na quantidade que você vende em alguns meses, não só no pedido mínimo do fornecedor. Muitos custos da importação são fixos e ficam menores por unidade em cargas maiores."],
+ simulacao:["Veja quais custos são fixos: eles se diluem quando a quantidade aumenta. Se fizer sentido, peça a simulação com outra quantidade.",
+  "O dólar muda até o dia do registro da declaração. Deixe uma folga no seu preço de venda para essa variação.",
+  "Mostre a simulação ao seu contador: o aproveitamento de créditos de impostos depende do regime da sua empresa."],
+ pedido:["Peça uma amostra ou fotos detalhadas antes de liberar a produção. Corrigir na fábrica é muito mais simples do que corrigir no Brasil.",
+  "Combine por escrito cor, material, medidas, voltagem e embalagem. O que está no pedido é o que pode ser cobrado depois.",
+  "Se vai vender ao consumidor, as informações do produto precisam estar em português. Combine etiqueta e manual com o fornecedor agora."],
+ producao:["Peça fotos ou vídeo da produção e da embalagem pronta. É o melhor momento para corrigir um detalhe.",
+  "Confira a arte da etiqueta e do manual em português antes de a fábrica imprimir.",
+  "Caixas numeradas e com o nome do item por fora facilitam a conferência na chegada.",
+  "Peça ao fornecedor medidas e peso das caixas prontas: se mudarem, o frete também muda."],
+ embarque:["Peça ao fornecedor fotos da mercadoria embalada antes da coleta. Elas ajudam se algo chegar com avaria.",
+  "Compare a lista de volumes com o seu pedido: quantidade de caixas, peças por caixa e modelos.",
+  "Já dá para planejar o anúncio e as fotos do produto enquanto a carga viaja."],
+ transito:["Aproveite a viagem para preparar cadastro, preço e anúncio. Assim você começa a vender logo que a carga chegar.",
+  "Evite prometer data de entrega aos seus clientes agora. Depois da chegada ainda vêm a liberação e o transporte até você.",
+  "Quando houver mudança na previsão de chegada, a data nova aparece aqui no painel.",
+  "Compare o seu estoque atual com a previsão de chegada e veja se ele cobre o período até lá."],
+ desembaraco:["Se a Receita pedir uma informação sobre o produto, responda o quanto antes. Catálogo e ficha técnica à mão ajudam bastante.",
+  "Confira se o endereço de entrega e o horário de recebimento continuam os mesmos.",
+  "Separe o espaço no estoque pelo número de caixas da lista de volumes."],
+ entrega:["Tenha a lista de volumes em mãos na hora de receber e confira caixa por caixa.",
+  "Abra algumas caixas já no primeiro dia. Avaria que não aparece por fora deve ser comunicada à transportadora em até 10 dias da entrega.",
+  "Caixa amassada, molhada ou aberta? Escreva isso no comprovante de entrega antes de assinar e nos avise."],
+ fechamento:["Guarde os documentos desta importação. A Receita pode pedir para ver mesmo depois da entrega.",
+  "Anote o que chegou diferente do combinado. Essa lista ajuda muito na conversa sobre o próximo pedido.",
+  "Compare o custo final com o da simulação: a diferença mostra o que ajustar na próxima compra.",
+  "Já vale olhar o ritmo de vendas para decidir quando fazer o próximo pedido."]};
+const PARADAS=[["2027-02-05","2027-02-13","Ano Novo Chinês"],["2027-10-01","2027-10-07","feriado nacional da China"]];
+function dicasDe(v){const S=[],e=v.etapa,i=dias(v.eta),m=v.modal||"";
+ if(["cotacao","simulacao","pedido","producao","embarque"].includes(e))for(const [a,b,n] of PARADAS)if(dias(a)>0&&dias(a)<=75)S.push(`O ${n} vai de ${fdate(a)} a ${fdate(b)}, e muitas fábricas param antes e voltam aos poucos. Confirme com o fornecedor se o seu prazo já conta com essa parada.`);
+ if((v.arqs||[]).some(a=>a.st==="cliente"))S.push("Ao conferir os documentos, comece pelo nome e CNPJ da sua empresa. Depois confira as quantidades e a descrição de cada item.");
+ if(e==="transito"&&i!=null){if(i>30)S.push(`Faltam ${i} dias para a chegada prevista. É um bom prazo para preparar anúncio, fotos e preço de venda.`);
+  else if(i>7)S.push(`Faltam ${i} dias para a chegada prevista. Comece a abrir espaço no estoque.`);
+  else if(i>=0)S.push("A carga está perto de chegar. Fique de olho no e-mail e no telefone: uma resposta rápida ajuda a liberar sem demora.")}
+ if(m==="LCL"){if(["cotacao","simulacao","producao"].includes(e))S.push("Em carga compartilhada, o frete é cobrado pelo maior entre volume e peso. Uma embalagem mais compacta pode baixar o seu custo.");
+  if(["transito","desembaraco"].includes(e))S.push("A sua carga divide o contêiner com outras. Depois que o navio chega, ela ainda precisa ser separada no terminal antes da liberação.")}
+ if(m==="FCL"){if(["cotacao","simulacao"].includes(e))S.push("Contêiner exclusivo tem preço por viagem. Se sobrar espaço, veja se vale completar com outro item.");
+  if(["desembaraco","entrega"].includes(e))S.push("O contêiner chega fechado ao seu endereço. Veja se há espaço para o caminhão parar e gente suficiente para descarregar.")}
+ if(e==="desembaraco"){const c=(v.canal||"").toLowerCase();
+  if(c==="amarelo")S.push("No canal amarelo, a Receita confere os documentos. Se pedirem algum detalhe do produto, a sua resposta rápida ajuda.");
+  if(c==="vermelho")S.push("No canal vermelho, a Receita confere os documentos e também a carga. Conte com alguns dias a mais antes de marcar vendas.")}
+ return[...S,...(DICAS[e]||[])]}
+let VISITA=0;function visita(){if(!VISITA){try{VISITA=(+localStorage.getItem("ozDica")||0)+1;localStorage.setItem("ozDica",VISITA)}catch{VISITA=Math.floor(Date.now()/864e5)}}return VISITA}
+function dica(v,n,usadas){const D=dicasDe(v);if(!D.length)return"";const k=visita()-1+n;for(let j=0;j<D.length;j++){const t=D[(k+j)%D.length];if(!usadas.has(t)){usadas.add(t);return t}}return""}
 const LINHA=ETAPAS.filter(e=>!["concluido","parado"].includes(e[0]));
 
 function calcRef(s){s={...SIMDEF,...s};const b=calc(s).L,sisc=b.siscomex,af=b.afrmm,cif=b.mercadoria+b.frete+b.seguro+b.exw;
@@ -300,11 +348,11 @@ function tarefasCli(V,R){const T=[];for(const v of V){if(v.etapa==="concluido")c
   const dp=(v.arqs||[]).filter(a=>estCli(a,R)==="cliente");if(dp.length)T.push([v,`Aprove ${dp.map(a=>a.rot).join(" e ")}`,"Confira os valores, as quantidades e os dados da sua empresa para seguirmos com o registro da importação.","Ver e aprovar"]);
   if(v.conta?.falta==="cliente"&&v.conta.env?.st!=="novo")T.push([v,`Pague o saldo de ${brl(-v.conta.saldo)} e envie o comprovante`,v.conta.env?.motivo?"Precisamos de outro comprovante: "+v.conta.env.motivo:"É o que falta para concluir a importação.","Enviar comprovante"]);
   if(v.etapa==="transito"&&i!=null&&i<=14)T.push([v,`Prepare os impostos: chegada prevista em ${fdate(v.eta)}`,PASSO.transito[3],"Ver processo",i<=5])}return T}
-function painelCli(st,V,v,contato,R,resp,duvida){const T=[...(st.ped||[]).filter(o=>o.status==="devolvido"&&o.sit!=="cancelado").map(o=>[{id:o.id,nome:o.produto},"Ajuste o pedido",o.motivo||"","Ajustar pedido",false,1]),...tarefasCli(V,R)],at=V.filter(p=>p.etapa!=="concluido"),i14=at.filter(p=>{const d=dias(p.eta);return p.etapa==="transito"&&d!=null&&d>=0&&d<=14}).length,PD=(st.ped||[]).filter(o=>pedAberto(o,V)),solto=PD.filter(o=>!V.some(p=>p.id===o.proc)),doProc=p=>PD.find(o=>o.proc===p.id),form=st.aba==="pedido"&&st.acc&&!st.previa,aba=form?"pedido":ABAS.some(a=>a[0]===st.aba)?st.aba:"mesa",H=st.previa?"h3":"h1";
+function painelCli(st,V,v,contato,R,resp,duvida){const usadas=new Set(),T=[...(st.ped||[]).filter(o=>o.status==="devolvido"&&o.sit!=="cancelado").map(o=>[{id:o.id,nome:o.produto},"Ajuste o pedido",o.motivo||"","Ajustar pedido",false,1]),...tarefasCli(V,R)],at=V.filter(p=>p.etapa!=="concluido"),i14=at.filter(p=>{const d=dias(p.eta);return p.etapa==="transito"&&d!=null&&d>=0&&d<=14}).length,PD=(st.ped||[]).filter(o=>pedAberto(o,V)),solto=PD.filter(o=>!V.some(p=>p.id===o.proc)),doProc=p=>PD.find(o=>o.proc===p.id),form=st.aba==="pedido"&&st.acc&&!st.previa,aba=form?"pedido":ABAS.some(a=>a[0]===st.aba)?st.aba:"mesa",H=st.previa?"h3":"h1";
  const kp=(n,t,al)=>`<div class="kpi${al&&n?" alert":""}"><b>${n}</b><span>${t}</span></div>`,vazio=t=>`<div class="empty">${t}</div>`,AV=V.flatMap(p=>p.avisos.map(a=>({...a,p}))).sort((a,b)=>b.d.localeCompare(a.d)),DC=V.filter(p=>p.docs.length||(p.arqs||[]).length);
  const corpo={mesa:()=>`<div class="grp"><h3>Precisa de você <span class="note">${T.length}</span></h3>${T.map(t=>`<article class="pd"><span class="note">${esc(t[0].nome)}</span><h4${t[4]?' class="late"':""}>${esc(t[1])}</h4><p>${esc(t[2])}</p><div class="row"><button class="pri" data-${t[5]?"ped":"p"}="${esc(t[0].id)}"${t[5]&&st.previa?" disabled":""}>${t[3]}</button></div></article>`).join("")||vazio("Nada pendente da sua parte agora.")}</div>
   ${solto.length?`<div class="grp"><h3>Pedidos com o fornecedor <span class="note">${solto.length}</span></h3>${solto.map(o=>pedCard(o,st)).join("")}</div>`:""}
-  <div class="grp"><h3>Em andamento <span class="note">${at.length}</span></h3>${at.map(p=>{const E=PASSO[p.etapa]||PASSO.cotacao;return `<article class="pd"><span class="note">${esc([EN[p.etapa],sitSim(p)].filter(Boolean).join(" · "))}${p.eta?" · chegada prevista em "+fdate(p.eta):""}</span><h4>${esc(p.nome)}</h4><p>${esc(p.recado||(sitSim(p)&&!p.sim?"Estamos conferindo os números. Assim que terminarmos, o custo completo aparece aqui.":E[1]))}</p><p><b>Dica:</b> ${esc(E[3])}</p>${avisoLivre(p)}<div class="row"><button data-p="${esc(p.id)}">Abrir processo</button>${doProc(p)?`<button data-ped="${esc(doProc(p).id)}"${st.previa?" disabled":""}>Atualizar pedido</button>`:""}</div></article>`}).join("")||vazio("Nenhuma importação em andamento.")}</div>`,
+  <div class="grp"><h3>Em andamento <span class="note">${at.length}</span></h3>${at.map((p,n)=>{const E=PASSO[p.etapa]||PASSO.cotacao,dc=dica(p,n,usadas);return `<article class="pd"><span class="note">${esc([EN[p.etapa],sitSim(p)].filter(Boolean).join(" · "))}${p.eta?" · chegada prevista em "+fdate(p.eta):""}</span><h4>${esc(p.nome)}</h4><p>${esc(p.recado||(sitSim(p)&&!p.sim?"Estamos conferindo os números. Assim que terminarmos, o custo completo aparece aqui.":E[1]))}</p>${dc?`<p><b>Dica:</b> ${esc(dc)}</p>`:""}${avisoLivre(p)}<div class="row"><button data-p="${esc(p.id)}">Abrir processo</button>${doProc(p)?`<button data-ped="${esc(doProc(p).id)}"${st.previa?" disabled":""}>Atualizar pedido</button>`:""}</div></article>`}).join("")||vazio("Nenhuma importação em andamento.")}</div>`,
   quadro:()=>`<div class="board">${ETAPAS.filter(e=>V.some(p=>p.etapa===e[0])||solto.some(o=>etPed(o)===e[0])).map(e=>{const L=V.filter(p=>p.etapa===e[0]),S=solto.filter(o=>etPed(o)===e[0]);return `<div class="col"><h4><span>${e[1]}</span><span>${L.length+S.length}</span></h4>${S.map(o=>`<button class="card" data-ped="${esc(o.id)}"${st.previa?" disabled":""}><span class="c">${esc(o.produto)}</span><br><span class="m">${esc(sitN(o.sit))}<br>Em conferência</span></button>`).join("")}${L.map(p=>`<button class="card" data-p="${esc(p.id)}"><span class="c">${esc(p.nome)}</span><br><span class="m">${p.eta?"Chegada "+fdate(p.eta):esc(sitSim(p)||(PASSO[p.etapa]||[""])[0])}${p.emp?"<br>Por "+esc(p.emp.n):""}</span></button>`).join("")}</div>`}).join("")}</div>`,
   lista:()=>`${V.some(p=>p.emp)?`<p>Por empresa: ${[...new Set(V.map(p=>p.emp?.r).filter(Boolean))].sort().map(r=>`${esc(r)} <b>${V.filter(p=>p.emp?.r===r).length}</b>`).join(", ")}</p>`:""}<div class="scroll"><table class="stack"><thead><tr><th>Importação</th>${V.some(p=>p.emp)?"<th>Importado por</th>":""}<th>Etapa</th><th>Embarque</th><th>Chegada</th><th>Navio</th></tr></thead><tbody>${[...at,...V.filter(p=>p.etapa==="concluido")].map(p=>`<tr><td>${abrirP(p)}</td>${V.some(q=>q.emp)?`<td>${p.emp?esc(p.emp.n)+`<br><span class="note">${esc(p.emp.c)}</span>`:"—"}</td>`:""}<td>${esc(EN[p.etapa]||"")}</td><td>${fdate(p.etd)}</td><td>${fdate(p.eta)}</td><td>${esc(p.navio||"—")}</td></tr>`).join("")}</tbody></table></div>`,
   processo:()=>v?htmlCliente(v,V,"",resp,duvida,contaCli(v,st.previa)+docsCli(v,R,st.previa)):vazio("Nenhuma importação em andamento."),
