@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sair da lista | Ozean Comex</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../viabilidade/form.css">
+</head>
+<body class="pag">
+<header class="topo"><div class="topo-in"><a href="../" class="marca"><img src="../logo-ozean.webp" alt="Ozean Comex, página inicial" width="720" height="176"></a></div></header>
+<main class="sozinha">
+  <h1 id="t">Sair da lista de e-mails</h1>
+  <p id="m" role="status">Você deixa de receber novidades da Ozean. Mensagens sobre um estudo ou uma importação sua continuam normalmente.</p>
+  <button class="btn" id="b">Sair da lista</button>
+</main>
+<script src="../app/config.js"></script>
+<script src="../base.js"></script>
+<script>
+{
+  const id = location.hash.slice(1), b = document.querySelector('#b'), m = document.querySelector('#m');
+  const ajuda = 'Não conseguimos registrar por aqui. Escreva "sair da lista" para contato@ozeancomex.com.br.';
+  if (!/^[A-Za-z0-9]{20}$/.test(id)) { b.remove(); m.textContent = ajuda; }
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await window.ozGrava('saidas', id, {}); document.querySelector('#t').textContent = 'Pronto, você saiu da lista.'; m.textContent = 'A Ozean não vai mais enviar novidades para este e-mail.'; b.remove(); }
+    catch { m.textContent = ajuda; b.disabled = false; }
+  };
+}
+</script>
+</body>
+</html>

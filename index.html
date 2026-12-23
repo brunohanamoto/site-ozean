@@ -40,7 +40,7 @@
     <div class="cap" data-c="0">
       <h1>Sua importação, do fornecedor ao seu estoque.</h1>
       <p>A Ozean faz a conta antes da compra e acompanha cada etapa até a entrega.</p>
-      <div class="acoes"><a class="btn" href="#contato">Pedir análise de viabilidade</a><a class="lk" href="#servicos">Ver os serviços</a></div>
+      <div class="acoes"><a class="btn" href="viabilidade/">Pedir análise de viabilidade</a><a class="lk" href="#servicos">Ver os serviços</a></div>
     </div>
     <div class="cap" data-c="1">
       <h2>Primeiro, a conta inteira.</h2>
@@ -125,16 +125,15 @@
 </section>
 
 <section class="contato" id="contato">
-  <div class="sobe"><h2 class="tit">Conte o que você quer importar.</h2><p>Escreva para <a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a> ou preencha aqui. O botão abre o seu e-mail com a mensagem pronta.</p></div>
-  <form id="pedido" class="sobe">
-    <label for="f-prod">Produto</label><input id="f-prod" required placeholder="Ex.: luminária de mesa LED">
-    <label for="f-qtd">Quantidade ou volume</label><input id="f-qtd" placeholder="Ex.: 3.000 unidades">
-    <label for="f-forn">Já tem fornecedor?</label><select id="f-forn"><option>Ainda não</option><option>Sim, com cotação</option><option>Sim, sem cotação</option></select>
-    <button class="btn">Preparar e-mail</button><p id="f-msg" role="status"></p>
+  <div class="sobe"><h2 class="tit">Conte o que você quer importar.</h2><p>Comece pelo produto. As próximas perguntas levam de 5 a 7 minutos, e a Ozean responde em até 24 horas. Se preferir, escreva para <a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a>.</p></div>
+  <form id="pedido" class="sobe" action="viabilidade/">
+    <label for="f-prod">Produto</label><input id="f-prod" required maxlength="1500" placeholder="Ex.: luminária de mesa LED">
+    <label for="f-qtd">Quantidade</label><input id="f-qtd" maxlength="300" placeholder="Ex.: 3.000 unidades">
+    <button class="btn">Continuar</button>
   </form>
 </section>
 </main>
-<footer><div><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"><p>Consultoria de importação</p></div><nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#duvidas">Dúvidas</a><a href="app/">Plataforma</a><a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a></nav><small>© 2026 Ozean Comex</small></footer>
+<footer><div><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"><p>Consultoria de importação</p></div><nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#duvidas">Dúvidas</a><a href="viabilidade/">Análise de viabilidade</a><a href="app/">Plataforma</a><a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a></nav><small>© 2026 Ozean Comex</small></footer>
 <script src="three.min.js" defer></script>
 <script src="cena.js" defer></script>
 <script src="site.js" defer></script>

@@ -49,11 +49,10 @@ if (!pouco) {
 }
 rola();
 
-/* pedido de análise: monta o e-mail, quem envia é a pessoa */
+/* pedido de análise: leva o que já foi escrito para o formulário completo */
 $('#pedido').onsubmit = e => {
-  e.preventDefault(); const v = i => $(i).value.trim();
-  const txt = `Olá! Quero uma análise de viabilidade.\n\nProduto: ${v('#f-prod')}\nQuantidade ou volume: ${v('#f-qtd') || 'a definir'}\nFornecedor: ${v('#f-forn')}\n\nMeu nome e telefone: `;
-  $('#f-msg').textContent = 'Seu e-mail deve abrir com a mensagem pronta. Falta você enviar. Se não abrir, escreva para contato@ozeancomex.com.br.';
-  location.href = 'mailto:contato@ozeancomex.com.br?subject=' + encodeURIComponent('Análise de viabilidade: ' + v('#f-prod')) + '&body=' + encodeURIComponent(txt);
+  e.preventDefault();
+  try { sessionStorage.setItem('oz-pedido', JSON.stringify({ produto: $('#f-prod').value.trim(), quantidade: $('#f-qtd').value.trim() })); } catch {}
+  location.href = 'viabilidade/';
 };
 }

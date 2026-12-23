@@ -1,0 +1,18 @@
+.pag{background:var(--fundo)}.pag footer{background:#fff}
+.ficha{max-width:1120px;margin:auto;padding:clamp(96px,12vw,150px) 22px clamp(60px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,6vw,80px);align-items:start}
+.intro{position:sticky;top:96px}.intro h1{font-size:clamp(36px,4.8vw,60px);line-height:1.04;font-weight:800}.intro>p{margin-top:18px;color:var(--cinza);max-width:28em}
+#passos{margin-top:34px;display:grid;gap:4px}#passos li{display:flex;gap:12px;align-items:center;min-height:36px;color:var(--cinza)}#passos li::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;border:3px solid #b9c5cc}
+#passos .ok::before{background:var(--azul);border-color:var(--azul)}#passos .now{color:var(--tinta);font-weight:600}#passos .now::before{border-color:var(--ciano);box-shadow:0 0 0 5px rgb(41 182 214/.25)}
+#viab{background:#fff;display:block}#viab h2{font-size:clamp(25px,2.8vw,34px);line-height:1.1;margin-bottom:24px;outline:0}
+#viab fieldset{border:0;margin:0 0 22px;padding:0}#viab legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+#viab textarea{width:100%;min-height:96px;margin-bottom:18px;padding:12px 14px;border:1px solid #aebbc3;border-radius:12px;background:#fff;color:var(--tinta);font:inherit;resize:vertical}#viab textarea::placeholder{color:#71818b}
+#viab .campo{display:grid}#viab .campo label small,#viab legend small{font-weight:400;color:var(--cinza);font-size:15px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}.opcoes label{position:relative;margin:0;font-weight:500}.opcoes input{position:absolute;inset:0;width:100%;min-height:0;height:100%;margin:0;opacity:0;cursor:pointer}
+.opcoes span{display:flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #aebbc3;border-radius:99px;font-size:16px;line-height:1.25}.opcoes input:hover+span{border-color:var(--azul)}.opcoes input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}.opcoes input:focus-visible+span{outline:3px solid var(--ciano);outline-offset:2px}
+.marcar{display:flex!important;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.45;margin:0 0 16px;cursor:pointer}.marcar input{width:24px;min-height:24px;height:24px;flex:none;margin:0;padding:0;accent-color:var(--azul)}
+.erro{color:#b4351d;font-size:15px;font-weight:500;margin:-10px 0 18px}fieldset .erro{margin:8px 0 0}.erro:empty{display:none}#viab [aria-invalid=true]{border-color:#b4351d}
+.vai{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}.volta{min-height:48px;padding:0 6px;border:0;background:none;color:var(--azul);font:600 17px/1.2 "Red Hat Text",system-ui,sans-serif;cursor:pointer}.volta:hover{text-decoration:underline}.btn:disabled{opacity:.6;cursor:default}
+.lgpd{font-size:15px;color:var(--cinza);margin-top:4px}.mel{position:absolute;left:-9999px}
+.fim p{margin-top:14px;color:var(--cinza)}.fim .btn{margin-top:26px}
+.sozinha{max-width:640px;margin:auto;padding:clamp(120px,18vw,200px) 22px 120px}.sozinha h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:800}.sozinha p{margin:18px 0 26px;color:var(--cinza)}
+@media(max-width:820px){.ficha{grid-template-columns:minmax(0,1fr)}.intro{position:static}#passos{grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:24px}#passos li{font-size:0;min-height:6px;height:6px;border-radius:6px;background:#cfd8dd}#passos li::before{display:none}#passos .ok,#passos .now{background:var(--azul)}#passos .now{background:var(--ciano)}}
