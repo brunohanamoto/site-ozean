@@ -24,7 +24,7 @@
   <div class="topo-in">
     <a href="#inicio" class="marca"><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"></a>
     <nav id="menu" aria-label="Principal">
-      <a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+      <a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
     </nav>
     <a class="pilula" href="app/">Entrar</a>
     <button id="abre" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><i></i><i></i></button>
@@ -59,13 +59,13 @@
       <p>Carga liberada, entregue e com as contas fechadas, cada despesa conferida com o comprovante.</p>
     </div>
 
-    <ul class="etq" id="etqConta" aria-label="Exemplo de composição do custo">
-      <li><b>49%</b>Mercadoria</li><li><b>7%</b>Frete e seguro</li><li><b>37%</b>Impostos</li><li><b>7%</b>Despesas no Brasil</li>
+    <ul class="etq" id="etqConta" aria-label="Composição do custo de uma importação real">
+      <li><b>41%</b>Mercadoria</li><li><b>4%</b>Frete</li><li><b>32%</b>Impostos</li><li><b>23%</b>Despesas no Brasil</li>
     </ul>
     <ul class="etq" id="etqTam" aria-label="Cenários de carga">
       <li><b>LCL</b>até 10 m³, dividindo o contêiner</li><li><b>FCL 20'</b>cerca de 28 m³</li><li><b>FCL 40'</b>cerca de 58 m³</li>
     </ul>
-    <p class="obs" id="obsConta">Exemplo ilustrativo de uma carga em contêiner de 20 pés. A proporção muda com o produto, o volume e o câmbio.</p>
+    <p class="obs" id="obsConta">Caso real: carga LCL da China, com as contas fechadas em 2026. A proporção muda a cada importação.</p>
     <ol class="trilha" id="trilha" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
   </div>
 </section>
@@ -77,10 +77,10 @@
   <div class="blocos">
     <article class="bl b-conta sobe">
       <div><h3>Viabilidade</h3><p>O custo por unidade em três cenários, com impostos, frete e despesas.</p></div>
-      <div class="fig barras" role="img" aria-label="Exemplo: custo por unidade de R$ 51,90 em LCL, R$ 44,70 em contêiner de 20 pés e R$ 41,19 em contêiner de 40 pés">
-        <div style="--h:100%"><b>R$ 51,90</b><i></i><span>LCL</span></div><div style="--h:86%"><b>R$ 44,70</b><i></i><span>FCL 20'</span></div><div class="win" style="--h:79%"><b>R$ 41,19</b><i></i><span>FCL 40'</span></div>
+      <div class="fig barras" role="img" aria-label="Custo por unidade de R$ 37,69 em LCL, R$ 37,07 em contêiner de 20 pés e R$ 33,66 em contêiner de 40 pés">
+        <div style="--h:100%"><b>R$ 37,69</b><i></i><span>LCL</span></div><div style="--h:98.4%"><b>R$ 37,07</b><i></i><span>FCL 20'</span></div><div class="win" style="--h:89.3%"><b>R$ 33,66</b><i></i><span>FCL 40'</span></div>
       </div>
-      <small>Exemplo ilustrativo, custo por unidade.</small>
+      <small>Estudo real de dezembro de 2026: custo por unidade, com o mesmo preço de fornecedor nos três cenários.</small>
     </article>
     <article class="bl b-china sobe">
       <div><h3>Fornecedor na China</h3><p>Pesquisa e validação para quem ainda não tem com quem comprar.</p></div>
@@ -113,6 +113,17 @@
   </div>
 </section>
 
+<section class="sobre" id="sobre">
+  <div class="sobe"><h2 class="tit">Importação desde 2015.</h2><p>Quem conduz a Ozean é Bruno Hanamoto, sócio-fundador. Ele começou como analista de importação, trabalhou em importadoras e já conduziu empresas na primeira importação.</p><a class="lk" href="https://www.linkedin.com/in/brunohanamoto/" target="_blank" rel="noopener">Ver o perfil no LinkedIn</a></div>
+  <dl class="nums sobe"><div><dt>processos de importação</dt><dd>+500</dd></div><div><dt>empresas atendidas</dt><dd>+100</dd></div><div><dt>de redução média no custo</dt><dd>10%</dd></div></dl>
+  <ol class="anos sobe">
+    <li><b>2015</b><p>Analista de importação: implantação de importações e desenvolvimento de fornecedores.</p></li>
+    <li><b>2018</b><p>Gestão em importadoras, com desenvolvimento de produtos e venda online.</p></li>
+    <li class="oz"><b>2022</b><p>Início do atendimento de importação a outras empresas.</p></li>
+    <li><b>2024</b><p>Abertura de duas importadoras próprias, de jardinagem e de materiais elétricos.</p></li>
+  </ol>
+</section>
+
 <section class="duvidas" id="duvidas">
   <h2 class="tit sobe">Dúvidas de quem vai importar.</h2>
   <div class="sobe">
@@ -133,7 +144,7 @@
   </form>
 </section>
 </main>
-<footer><div><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"><p>Consultoria de importação</p></div><nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#duvidas">Dúvidas</a><a href="viabilidade/">Análise de viabilidade</a><a href="app/">Plataforma</a><a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a></nav><small>© 2026 Ozean Comex</small></footer>
+<footer><div><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"><p>Consultoria de importação</p></div><nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="viabilidade/">Análise de viabilidade</a><a href="app/">Plataforma</a><a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a></nav><small>© 2026 Ozean Comex</small></footer>
 <script src="three.min.js" defer></script>
 <script src="cena.js" defer></script>
 <script src="site.js" defer></script>

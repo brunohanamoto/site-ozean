@@ -83,8 +83,8 @@ window.ozCena = function (canvas, aoDesenhar) {
     });
     return g;
   }
-  /* exemplo de carga em 20': mercadoria 49%, frete e seguro 7%, impostos 37%, despesas no Brasil 7% */
-  const PARTES = [.49, .07, .37, .07], CORES = [COR.azul, COR.claro, COR.ciano, COR.noite].map(cor);
+  /* caso real em LCL: mercadoria 41%, frete internacional 4%, impostos 32%, despesas no Brasil 23% */
+  const PARTES = [.41, .04, .32, .23], CORES = [COR.azul, COR.claro, COR.ciano, COR.noite].map(cor);
   const p40 = conteiner(C, PARTES, COR.azul, true); cena.add(p40);
   const p20 = conteiner(6.06, [1], COR.ciano, false); cena.add(p20);
 
