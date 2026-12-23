@@ -1,5 +1,0 @@
-#demo{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px max(3vw,16px);background:#0a3550;color:#fff;font-size:14px}
-#demo button{flex:none;min-height:36px;padding:4px 16px;background:none;color:#fff;border-color:#ffffff66;font-size:14px}
-@media(max-width:560px){#demo{flex-wrap:nowrap;font-size:13px;line-height:1.35}}
-/* na demonstração há um acesso só, já preenchido */
-.entrar :is(#cr,#es,#gg){display:none!important}
