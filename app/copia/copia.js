@@ -11,12 +11,12 @@ const NOMES = {
   processos: "Importações", clientes: "Clientes", pendencias: "Minha mesa", comunicados: "Central de comunicações", respostas: "Respostas dos clientes",
   pedidos: "Pedidos dos clientes", comprovantes: "Comprovantes", invenvios: "Invoices enviadas pelos clientes", documentos: "Documentos", aprovacoes: "Aprovações de documentos",
   mercado: "Notícias de importação", viabilidades: "Formulários de viabilidade", contatos: "Contatos", cadastros: "Cadastros da extensão", saidas: "Saídas da lista de e-mails",
-  auditorias: "Conferências de fechamento", config: "Configuração e painel interno", painel: "Painel do cliente", acessos: "Acessos dos clientes",
+  auditorias: "Conferências de fechamento", config: "Configuração e painel interno", painel: "Painel do cliente", acessos: "Acessos dos clientes", solicitacoes: "Cadastros por CNPJ", bloqueios: "E-mails bloqueados",
   arquivos: "Arquivos dos documentos", anexos: "PDFs dos fechamentos", proformas: "Proformas", comparqs: "Arquivos enviados pelos clientes"
 };
 // arquivos guardados em partes, com id terminado em _00, _01…, e as coleções dos registros a que cada um pode pertencer
 const DONO = { arquivos: ["documentos"], anexos: ["pendencias"], proformas: ["pedidos"], comparqs: ["comprovantes", "invenvios"] }, PARTES = Object.keys(DONO);
-const REFEITAS = ["painel", "acessos"]; // o painel interno refaz estas ao abrir; restaurá-las poderia devolver um acesso já retirado
+const REFEITAS = ["painel", "acessos"]; // o painel interno refaz estas ao abrir; restaurá-las poderia devolver um acesso já retirado. Se a base se perder, o responsável inclui de novo os e-mails da equipe
 const nomeCol = c => NOMES[c] || c;
 
 /* valores do banco <-> texto, sem perder datas e outros tipos */
