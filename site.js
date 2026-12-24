@@ -49,10 +49,33 @@ if (!pouco) {
 }
 rola();
 
-/* pedido de análise: leva o que já foi escrito para o formulário completo */
-$('#pedido').onsubmit = e => {
-  e.preventDefault();
-  try { sessionStorage.setItem('oz-pedido', JSON.stringify({ produto: $('#f-prod').value.trim(), quantidade: $('#f-qtd').value.trim() })); } catch {}
-  location.href = 'viabilidade/';
+/* pedido de análise: chega à Ozean já com o contato; o formulário completo é um complemento do mesmo pedido */
+const ped = $('#pedido'), zap = $('#f-zap'), nome = $('#f-nome'), prod = $('#f-prod');
+let idPed = window.ozId(), semResposta = false;
+const confere = () => {
+  for (const c of [prod, nome]) c.setCustomValidity(c.value && !c.value.trim() ? 'Preencha este campo.' : '');
+  zap.setCustomValidity(!zap.value || /^\d{10,13}$/.test(zap.value.replace(/\D/g, '')) ? '' : 'Informe o número com DDD.');
+};
+ped.addEventListener('input', confere);
+ped.onsubmit = async e => {
+  e.preventDefault(); confere(); if (!ped.reportValidity()) return;
+  const b = $('#pedido .btn'), falha = $('.falha'), v = { produto: prod.value.trim(), quantidade: $('#f-qtd').value.trim(), nome: nome.value.trim(), whatsapp: zap.value.trim() };
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = 'Enviando…'; falha.textContent = '';
+  if (!$('#f-ref').value) try {
+    await window.ozGrava('viabilidades', idPed, { nome: v.nome, empresa: '', email: '', whatsapp: v.whatsapp, produto: v.produto, respostas: JSON.stringify([['Enviado pela', 'página principal'], ...(v.quantidade ? [['Quantas unidades pretende comprar?', v.quantidade]] : [])]), aceita: false, aceiteTexto: '' });
+  } catch (err) {
+    /* a conexão caiu depois de gravar: o código já existe na base e a segunda tentativa é recusada */
+    if (!(semResposta && err.status === 403)) {
+      semResposta = !err.status; b.disabled = false; b.textContent = 'Enviar pedido';
+      falha.textContent = 'O pedido não foi enviado. Tente de novo ou escreva para contato@ozeancomex.com.br.'; return;
+    }
+  }
+  try { sessionStorage.setItem('oz-pedido', JSON.stringify({ ...v, id: idPed })); } catch {}
+  const cx = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'), a = document.createElement('a');
+  h.textContent = 'Pedido recebido.'; h.tabIndex = -1; a.className = 'btn'; a.href = 'viabilidade/'; a.textContent = 'Completar o pedido';
+  const n = document.createElement('span'); n.textContent = v.whatsapp;
+  p.append('A Ozean responde em até 24 horas pelo WhatsApp ', n, '. Para adiantar o estudo, complete os dados da empresa e do produto. Leva de 5 a 7 minutos.');
+  cx.className = 'recebido'; cx.append(h, p, a); ped.replaceChildren(cx); h.focus({ preventScroll: true }); cx.scrollIntoView({ block: 'center' });
 };
 }
