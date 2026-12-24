@@ -51,7 +51,7 @@ const ETAPAS = [
 const f = document.querySelector('#viab'), passos = document.querySelector('#passos'), id = window.ozId();
 const cria = (t, a = {}, ...filhos) => { const e = document.createElement(t); for (const k in a) k in e && k !== 'list' ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...filhos); return e; };
 const opc = c => c[5] ? [' ', cria('small', {}, '(opcional)')] : [];
-let atual = 0, enviando = false, semResposta = false;
+let atual = 0, enviando = false, semResposta = false, parte = '';
 
 function campo(c) {
   const [n, rot, tipo, , extra] = c, erro = cria('p', { className: 'erro', id: 'e-' + n });
@@ -128,7 +128,7 @@ f.onsubmit = async e => {
     const r = T.filter(c => usa(c) && !['nome', 'empresa', 'email', 'whatsapp', 'produto', 'aceita', 'ciente', 'estudo'].includes(c[0])).map(c => [c[1], [le(c)].flat().join(', ')]).filter(x => x[1]);
     const aceita = v('aceita').length > 0;
     try {
-      await window.ozGrava('viabilidades', id, { nome: v('nome'), empresa: v('empresa'), email: v('email').toLowerCase(), whatsapp: v('whatsapp'), produto: v('produto'), respostas: JSON.stringify(r), aceita, aceiteTexto: aceita ? NOVIDADES : '' });
+      await window.ozGrava('viabilidades', id, { nome: v('nome'), empresa: v('empresa'), email: v('email').toLowerCase(), whatsapp: v('whatsapp'), produto: v('produto'), respostas: JSON.stringify(r), aceita, aceiteTexto: aceita ? NOVIDADES : '', ...(parte && { parte }) });
     } catch (err) {
       /* a conexão caiu depois de gravar: o código já existe na base e a segunda tentativa é recusada */
       if (!(semResposta && err.status === 403)) {
@@ -144,7 +144,7 @@ f.onsubmit = async e => {
   f.replaceWith(cria('div', { className: 'sozinha fim' }, h, cria('p', {}, 'A Ozean responde em até 24 horas com a confirmação e o prazo do estudo. Se tiver a cotação do fornecedor, deixe à mão: ela deixa a conta mais precisa.'), cria('a', { className: 'btn', href: '../' }, 'Voltar para o início')));
   h.className = 'tit'; h.focus(); scrollTo(0, 0);
 };
-/* o que a pessoa já escreveu na página inicial */
-try { const p = JSON.parse(sessionStorage.getItem('oz-pedido') || '{}'); for (const k of ['produto', 'quantidade']) if (p[k]) f.querySelector(`[name=${k}]`).value = p[k]; } catch {}
+/* o que a pessoa já enviou pela página inicial: este formulário completa aquele pedido */
+try { const p = JSON.parse(sessionStorage.getItem('oz-pedido') || '{}'); for (const k of ['nome', 'whatsapp', 'produto', 'quantidade']) if (p[k]) f.querySelector(`[name=${k}]`).value = p[k]; if (/^[A-Za-z0-9]{20}$/.test(p.id)) parte = p.id; } catch {}
 condicional(); mostra(0);
 }

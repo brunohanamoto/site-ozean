@@ -133,17 +133,24 @@
 </section>
 
 <section class="contato" id="contato">
-  <div class="sobe"><h2 class="tit">Conte o que você quer importar.</h2><p>Comece pelo produto. As próximas perguntas levam de 5 a 7 minutos, e a Ozean responde em até 24 horas. Se preferir, escreva para <a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a>.</p></div>
+  <div class="sobe"><h2 class="tit">Conte o que você quer importar.</h2><p>Diga o produto e deixe o seu WhatsApp. A Ozean responde em até 24 horas. Se preferir, escreva para <a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a>.</p></div>
   <form id="pedido" class="sobe" action="viabilidade/">
     <label for="f-prod">Produto</label><input id="f-prod" required maxlength="1500" placeholder="Ex.: luminária de mesa LED">
     <label for="f-qtd">Quantidade</label><input id="f-qtd" maxlength="300" placeholder="Ex.: 3.000 unidades">
-    <button class="btn">Continuar</button>
+    <label for="f-nome">Seu nome</label><input id="f-nome" required maxlength="300" autocomplete="name">
+    <label for="f-zap">WhatsApp com DDD</label><input id="f-zap" type="tel" required maxlength="25" autocomplete="tel-national" placeholder="Ex.: (11) 91234-5678">
+    <div class="mel" aria-hidden="true"><label for="f-ref">Não preencha</label><input id="f-ref" tabindex="-1" autocomplete="off"></div>
+    <button class="btn">Enviar pedido</button>
+    <p class="falha" role="alert"></p>
+    <small>Os seus dados servem para responder a este pedido. Veja a <a href="privacidade/">política de privacidade</a>.</small>
   </form>
 </section>
 </main>
 <footer><div><img src="logo-ozean.webp" alt="Ozean Comex" width="720" height="176"><p>Consultoria de importação</p></div><nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#painel">Acompanhamento</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="viabilidade/">Análise de viabilidade</a><a href="app/">Plataforma</a><a href="privacidade/">Privacidade</a><a href="mailto:contato@ozeancomex.com.br">contato@ozeancomex.com.br</a></nav><small>© 2026 Ozean Comex</small></footer>
 <script src="three.min.js" defer></script>
 <script src="cena.js" defer></script>
+<script src="app/config.js" defer></script>
+<script src="base.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>
