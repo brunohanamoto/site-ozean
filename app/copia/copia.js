@@ -11,7 +11,7 @@ const NOMES = {
   processos: "Importações", clientes: "Clientes", pendencias: "Minha mesa", comunicados: "Central de comunicações", respostas: "Respostas dos clientes",
   pedidos: "Pedidos dos clientes", comprovantes: "Comprovantes", invenvios: "Invoices enviadas pelos clientes", documentos: "Documentos", aprovacoes: "Aprovações de documentos",
   mercado: "Notícias de importação", viabilidades: "Formulários de viabilidade", contatos: "Contatos", cadastros: "Cadastros da extensão", saidas: "Saídas da lista de e-mails",
-  auditorias: "Conferências de fechamento", config: "Configuração e painel interno", painel: "Painel do cliente", acessos: "Acessos dos clientes", solicitacoes: "Cadastros por CNPJ", bloqueios: "E-mails bloqueados",
+  auditorias: "Conferências de fechamento", config: "Configuração e painel interno", painel: "Painel do cliente", acessos: "Acessos dos clientes", solicitacoes: "Cadastros por CPF e CNPJ", bloqueios: "E-mails bloqueados",
   arquivos: "Arquivos dos documentos", anexos: "PDFs dos fechamentos", proformas: "Proformas", comparqs: "Arquivos enviados pelos clientes"
 };
 // arquivos guardados em partes, com id terminado em _00, _01…, e as coleções dos registros a que cada um pode pertencer
