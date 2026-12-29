@@ -151,7 +151,7 @@ window.ozCena = function (canvas, aoDesenhar) {
     carga.forEach((g, k) => { g.visible = a > .01; const fim = [[9.6, 1.5], [9.9, -1], [12.2, .5], [4.9, 0]][k], ini = 4.9 - k * 1.8; g.position.set(k === 3 ? 4.9 : mix(ini, fim[0], sai), k === 3 ? .1 : mix(.1, -.05, sai), k === 3 ? 0 : fim[1] * suave((sai - .45) / .55)); });
     /* câmera */
     /* celular com tela baixa: o título ocupa mais da altura, então a cena recua e desce um pouco */
-    const larg = W / H, livre = v && W < 760 ? Math.min(1.45, Math.max(1, .6 * H / Math.max(1, H - (H > 560 ? 320 : 275)))) : 1, d = q[2] * (v ? Math.max(1, .5 / larg) * 1.75 * livre : Math.max(1, 1.6 / larg)), giro = p < 1 ? Math.sin(tempo * .25) * .03 : 0;
+    const larg = W / H, livre = v ? W < 760 ? Math.min(1.45, Math.max(1, .6 * H / Math.max(1, H - (H > 560 ? 320 : 275)))) : 1 : /* computador: em janela baixa recua para não encostar nos botões; em janela alta a abertura cresce e sobe */ H < 740 ? Math.min(1.35, 1 + (740 - H) / 600) : 1 - Math.min(.16, (H - 740) / 1100) * lim(1 - p), d = q[2] * (v ? Math.max(1, .5 / larg) * 1.75 * livre : Math.max(1, 1.6 / larg) * livre), giro = p < 1 ? Math.sin(tempo * .25) * .03 : 0;
     cam.position.set(q[3] + Math.sin(q[0] + giro) * Math.cos(q[1]) * d, q[4] + Math.sin(q[1]) * d, q[5] + Math.cos(q[0] + giro) * Math.cos(q[1]) * d); cam.lookAt(q[3], q[4], q[5]);
     cam.setViewOffset(W, H, 0, (q[6] - (livre - 1) * .16) * H, W, H); cam.updateMatrixWorld();
     /* a perspectiva aumenta o lado mais próximo: acha o ponto em que o logo fica no meio da lateral como ela aparece na tela */
