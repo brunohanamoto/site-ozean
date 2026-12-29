@@ -1,7 +1,7 @@
 /* Contêiner 3D que acompanha a rolagem da página inicial.
    window.ozCena(canvas, {aoDesenhar}) devolve {ir(p), tamanho(), pausa(bool)}, com p de 0 a 5:
    0 abertura · 1 conta · 2 cenário · 3 mar · 4 estoque (cada número é um capítulo parado). */
-window.ozCena = function (canvas, aoDesenhar) {
+window.ozCena = function (canvas, aoDesenhar, quieto) {
   const T = THREE, C = 12.192, L = 2.438, A = 2.896, A20 = 2.591; /* medidas externas em metros: 40' HC e NOR com 2,896 de altura, 20' com 2,591 */
   const COR = { azul: 0x0d6aa8, ciano: 0x29b6d6, noite: 0x0a3550, claro: 0xbfe6f0, chao: 0xf5f5f7, mar: 0x052a42 };
   const cor = h => new T.Color(h), lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -153,7 +153,9 @@ window.ozCena = function (canvas, aoDesenhar) {
     /* celular com tela baixa: o título ocupa mais da altura, então a cena recua e desce um pouco */
     const larg = W / H, livre = v ? W < 760 ? Math.min(1.45, Math.max(1, .6 * H / Math.max(1, H - (H > 560 ? 320 : 275)))) : 1 : /* computador: em janela baixa recua para não encostar nos botões; em janela alta a abertura cresce e sobe */ H < 740 ? Math.min(1.35, 1 + (740 - H) / 600) : 1 - Math.min(.16, (H - 740) / 1100) * lim(1 - p), d = q[2] * (v ? Math.max(1, .5 / larg) * 1.75 * livre : Math.max(1, 1.6 / larg) * livre), giro = p < 1 ? Math.sin(tempo * .25) * .03 : 0;
     cam.position.set(q[3] + Math.sin(q[0] + giro) * Math.cos(q[1]) * d, q[4] + Math.sin(q[1]) * d, q[5] + Math.cos(q[0] + giro) * Math.cos(q[1]) * d); cam.lookAt(q[3], q[4], q[5]);
-    cam.setViewOffset(W, H, 0, (q[6] - (livre - 1) * .16) * H, W, H); cam.updateMatrixWorld();
+    const dy = (q[6] - (livre - 1) * .16) * H; cam.setViewOffset(W, H, 0, dy, W, H); cam.updateMatrixWorld();
+    /* abertura: o contêiner inteiro, com a lateral da porta, fica no meio da tela */
+    if (p < 1) { const X = [-C / 2, C / 2].flatMap(x => [0, A].flatMap(y => [-L / 2, L / 2].map(z => ponto(x, y, z)[0]))); cam.setViewOffset(W, H, ((Math.min(...X) + Math.max(...X)) / 2 - W / 2) * (1 - p), dy, W, H); }
     /* a perspectiva aumenta o lado mais próximo: acha o ponto em que o logo fica no meio da lateral como ela aparece na tela */
     const tela = x => ponto(p40.position.x + x, A / 2, p40.position.z + L / 2)[0], meio = (tela(-C / 2) + tela(C / 2)) / 2; let x1 = -2, x2 = 2;
     for (let k = 0; k < 14; k++) { const x = (x1 + x2) / 2; if ((tela(x - LOGO / 2) + tela(x + LOGO / 2)) / 2 < meio) x1 = x; else x2 = x; } poeLogo((x1 + x2) / 2);
@@ -161,7 +163,7 @@ window.ozCena = function (canvas, aoDesenhar) {
   const ponto = (x, y, z) => { v3.set(x, y, z).project(cam); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; };
   function desenha(agora) {
     quadro = 0; const dt = Math.min(.05, (agora - ult) / 1000 || 0); ult = agora; const d = alvo - p; p = Math.abs(d) < .0005 ? alvo : p + d * Math.min(1, dt * 9 || .15);
-    const vivo = p > 2.3 && p < 3.7; if (vivo) { tempo += dt; onda(tempo * 1.1); }
+    const vivo = !quieto && p > 2.3 && p < 3.7; if (vivo) { tempo += dt; onda(tempo * 1.1); }
     monta(); r.render(cena, cam);
     const at = p40.position; aoDesenhar({ p, fatias: p40.fatias.map((f, k) => W / H < .8 ? k === 3 ? ponto(f.position.x + .6, -2.9, 2.4) : ponto(f.position.x + .3, A + .7, -L / 2 - 1) : ponto(f.position.x, A + .35, 0)), tamanhos: [ponto(lcl.position.x, 2.1, lcl.position.z - (W / H < .8 ? .9 : 0)), ponto(p20.position.x, A20 + .4, p20.position.z - (W / H < .8 ? 1.2 : 0)), ponto(nor.position.x, A + .4, nor.position.z - (W / H < .8 ? 1.2 : 0)), ponto(at.x, A + .4, at.z - (W / H < .8 ? 1.2 : 0))] });
     if (p !== alvo || vivo) pede();

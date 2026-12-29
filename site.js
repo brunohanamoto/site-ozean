@@ -1,6 +1,10 @@
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
-const lim = v => Math.min(1, Math.max(0, v)), pouco = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lim = v => Math.min(1, Math.max(0, v)), leve = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* leve: o aparelho pede menos movimento. A história segue a rolagem, sem nada que se mexa sozinho, e um botão troca pela versão parada */
+const lembra = v => { try { return v === undefined ? localStorage.getItem('ozMov') : localStorage.setItem('ozMov', v); } catch { return null; } };
+const pouco = leve && lembra() === 'parado';
+if (leve) { raiz.classList.add('leve'); const b = $('#mov'); b.hidden = false; b.textContent = pouco ? 'Ver com animação' : 'Ver sem animação'; b.onclick = () => { lembra(pouco ? 'anima' : 'parado'); scrollTo(0, 0); location.reload(); }; }
 
 /* menu do celular */
 const menu = $('#menu'), abre = $('#abre');
@@ -12,12 +16,13 @@ addEventListener('keydown', e => e.key === 'Escape' && alterna(false));
 /* história em cinco capítulos: cada um segura um trecho parado e depois passa para o próximo */
 const hist = $('.historia'), caps = $$('.cap'), marcas = $$('#trilha li'), conta = $('#etqConta'), tam = $('#etqTam'), obs = $('#obsConta'), obsTam = $('#obsTam');
 let cena = null;
-if (!pouco && window.THREE && window.ozCena) try { cena = window.ozCena($('#tela3d'), pinta); raiz.classList.add('tem3d'); } catch (e) { console.warn('Sem 3D neste navegador', e); }
+if (!pouco && window.THREE && window.ozCena) try { cena = window.ozCena($('#tela3d'), pinta, leve); raiz.classList.add('tem3d'); } catch (e) { console.warn('Sem 3D neste navegador', e); }
 if (!cena) raiz.classList.add('calmo');
 const capitulo = x => { const i = Math.min(4, Math.floor(x)), f = x - i; return Math.min(4, i + lim((f - .42) / .58)); };
 const avanco = () => { const b = hist.getBoundingClientRect(); return lim(-b.top / (b.height - innerHeight)); };
 function pinta({ p, fatias, tamanhos }) {
   caps.forEach((c, i) => { const d = p - i, o = lim(1 - Math.abs(d) * 2.9); c.style.opacity = o; c.style.visibility = o ? 'visible' : 'hidden'; c.style.transform = `translateY(${-d * 90}px)`; });
+  $('#mov').style.visibility = p < .4 ? 'visible' : 'hidden';
   const a = lim(1 - Math.abs(p - 1) * 4), b = lim(1 - Math.abs(p - 2) * 4);
   conta.style.opacity = obs.style.opacity = a; tam.style.opacity = obsTam.style.opacity = b;
   const poe = (l, P) => [...l.children].forEach((e, i) => { const m = e.offsetWidth / 2 + 6; e.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, P[i][0]))}px,${P[i][1]}px) translateY(-100%)`; });
@@ -36,6 +41,7 @@ function rola() {
   if (pouco) return;
   const h = innerHeight, f = frase.getBoundingClientRect(), n = lim((h * .82 - f.top) / (f.height + h * .3)) * palavras.length;
   palavras.forEach((s, i) => s.style.opacity = i < n ? 1 : .22);
+  if (leve) return;
   const e = lim((h - ap.getBoundingClientRect().top) / (h * .8)); ap.style.transform = `perspective(1400px) rotateX(${(1 - e) * 16}deg) scale(${.84 + .16 * e})`;
 }
 addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(rola); } }, { passive: true });
